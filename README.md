@@ -1,225 +1,186 @@
 # SmallConstructionWebsite
 
-## Как посмотреть восемь оформлений
+A multilingual website for a construction company in Valencia, Spain. The repository contains eight designs in five runnable Astro projects. Each design is available in Spanish, Russian and English.
 
-Установите Node.js 24.22.1. В папке выбранного проекта выполните `npm ci`, затем `npm run dev` и откройте его локальную страницу. Для одновременного просмотра запускайте проекты в отдельных терминалах.
+## Run a design locally
 
-| Оформление                           | Папка от корня репозитория   | Страница разработки         |
-| ------------------------------------ | ---------------------------- | --------------------------- |
-| Фотожурнал                           | `.`                          | <http://127.0.0.1:4321/es/> |
-| Терракота                            | `design-variants/terracotta` | <http://127.0.0.1:4323/es/> |
-| Графит и янтарь                      | `design-variants/graphite`   | <http://127.0.0.1:4324/es/> |
-| Кобальт                              | `design-variants/cobalt`     | <http://127.0.0.1:4325/es/> |
-| Almanaque, Plano, Horizonte, Azulejo | `design-variants/concepts`   | <http://127.0.0.1:4330/>    |
-
-На странице четырёх концепций можно выбрать язык и сравнить два оформления рядом. Для проверки выбранного проекта выполните `npm run verify` в его папке.
-
-Сведения о передаче первых четырёх оформлений собраны в [HANDOFF.md](HANDOFF.md). У новых концепций есть [инструкция и документация](design-variants/concepts/README.md).
-
-На телефоне липкая шапка занимает одну компактную строку: название, **Es · Ru · En** и кнопка раскрытия якорей. От 768 px ссылки видны в строке, а плавающая кнопка WhatsApp увеличена до 112 × 112 px. Заголовок, пояснение и отдельные карточки каталога выезжают с разных сторон при появлении. Правила и проверка — [DESIGN.md](DESIGN.md) и [R34](ROADMAP.md#r34-компактная-шапка-анимации-каталога-и-размер-whatsapp).
-
-В актуальном макете действия WhatsApp находятся справа, включая ссылку обсуждения идеи под шагами процесса. Окно подтверждения открывается рядом с выбранным действием. При загрузке шапка входит сверху, Hero — слева вместе с фотографией, заголовок проявляется побуквенно. При прокрутке секции повторно анимируются после полного выхода за экран. В правом нижнем углу главной закреплена кнопка WhatsApp с импульсом каждые 5 секунд. За процессом следуют отзывы или условная галерея.
-
-Услуги и цены объединены в восемь фотокарточек на es/ru/en. Окно показывает фото, описание и данные для оценки. Диапазоны демонстрационные и зависят от режима noindex. Правила актуального каталога — [DESIGN.md](DESIGN.md) и [R30](ROADMAP.md#r30-объединить-услуги-и-цены-в-фотокаталог).
-
-Актуальное обновление: объединённый «Фотожурнал», плитки выбора услуг и явно обозначенные демо-отзывы перенесены в Astro на es/ru/en. Проверки, ограничения и полный список файлов — [отчёт](docs/editorial-implementation.md). Прежние отчёты ниже описывают историю реализации.
-
-Актуальное дополнение · 16.11.2026: перенос утверждённого макета Valencia — тексты и география, светлый Hero, изображения услуг, серые Es · Ru · En и новая секция цен без сумм. Описание и ограничения — [Valencia](docs/valencia-implementation.md). Исторические отчёты ниже относятся к своим датам; новые правила задаёт DESIGN.md.
-
-Локальный проект на утверждённом стеке: Astro + TypeScript, статическая генерация, обычный CSS. Для es/ru/en реализованы Header, Hero, Services, Service Area, Work Process, FAQ, Contact и Footer. Подготовлены условные About, галерея, форма и шаблон privacy. Рабочий сервис формы и материалы для публикации ещё нужны. Актуальные файлы, проверки и ограничения — [результат реализации секций](docs/sections-implementation.md) и [обновление Header от 15 ноября](#обновление-header--15-ноября-2026).
-
-Услуги обновлены по утверждённому макету от 15 ноября: выбор названия меняет изображение и раскрывает одно описание. Текущие файлы, проверки и ограничения — [интерактивная секция услуг](docs/services-implementation.md).
-
-Согласованная архитектура компонентов, контента, стилей, формы и проверок: [ARCHITECTURE.md](ARCHITECTURE.md). Описанная там структура — план реализации, а не перечень уже созданных компонентов.
-
-Задачи реализации, зависимости и чекбоксы функциональной и визуальной приёмки: [ROADMAP.md](ROADMAP.md). Создание плана не означает выполнение перечисленных задач.
-
-Первый публичный выпуск включает испанскую (`/es/`), русскую (`/ru/`) и английскую (`/en/`) версии, общий дизайн и видимый переключатель в шапке. Контракт — [LOCALIZATION.md](LOCALIZATION.md). Языковые маршруты используют общие секции; `/` выполняет запасной переход на `/es/`. Пока сохраняется noindex и редакционные заглушки неподтверждённых фактов.
-
-## Установка и запуск
-
-Требуются Node.js 24 LTS (не ниже 24.15.0, проверено на 24.22.1) и npm 10 или новее. Точная проверенная версия Node указана в `.node-version`, версии пакетов зафиксированы в `package.json` и `package-lock.json`.
+Use Node.js 24.22.1 and npm 10 or later. Open a terminal in the project folder listed below, then run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Локальный адрес по умолчанию: `http://127.0.0.1:4321`. Сервер слушает loopback. Для остановки нажмите Ctrl+C.
+| Design                               | Project folder               | Local preview               |
+| ------------------------------------ | ---------------------------- | --------------------------- |
+| Photo Journal                        | `.` (repository root)        | <http://127.0.0.1:4321/es/> |
+| Terracotta                           | `design-variants/terracotta` | <http://127.0.0.1:4323/es/> |
+| Graphite & Amber                     | `design-variants/graphite`   | <http://127.0.0.1:4324/es/> |
+| Cobalt                               | `design-variants/cobalt`     | <http://127.0.0.1:4325/es/> |
+| Almanaque, Plano, Horizonte, Azulejo | `design-variants/concepts`   | <http://127.0.0.1:4330/>    |
 
-Во время инициализации в локальном окружении отсутствовал npm. Его временная копия находится в игнорируемой `.local-tools/npm/`; это вспомогательный инструмент окружения, который не нужен на компьютере с обычной установкой Node/npm. При необходимости в этой сессии PowerShell:
+The first four designs each have their own development server. To view several at once, run each project in its own terminal. The last four share a preview page where you can choose a language and compare two designs side by side. Press Ctrl+C in a terminal to stop its server.
+
+The [developer handoff](HANDOFF.md) covers the first four designs. The [concepts guide](design-variants/concepts/README.md) covers the other four. Run `npm run verify` from the folder of the project you want to check.
+
+## Photo Journal
+
+The root project uses Astro, strict TypeScript, static page generation and plain CSS. Spanish (`/es/`), Russian (`/ru/`) and English (`/en/`) share the same components. The root page provides a static fallback to `/es/`. The language switcher stays visible in the header. See the [localization requirements](LOCALIZATION.md).
+
+- **Header and hero.** On phones, the sticky header fits the company name, **Es · Ru · En** and a menu button on one row. From 768 px, section links appear inline. On page load, the header slides in from above, the hero and its photo slide in from the left, and the headline fades in letter by letter.
+- **Services and pricing.** Eight photo cards combine the service catalog and pricing. Selecting a card opens a dialog with a photo, a description and the details needed for an estimate. Sample price ranges are reserved for the `noindex` preview. The heading, introduction and individual cards enter from alternating sides as they come into view. See the [catalog requirements](ROADMAP.md#r30-объединить-услуги-и-цены-в-фотокаталог).
+- **Contact actions.** WhatsApp actions align to the right, including the link below the work process. The confirmation dialog opens near the selected action. A floating WhatsApp button sits in the lower-right corner, pulses every five seconds and measures 112 × 112 px on larger screens. Sections animate again after fully leaving the viewport. See the [design specification](DESIGN.md) and [responsive behavior](ROADMAP.md#r34-компактная-шапка-анимации-каталога-и-размер-whatsapp).
+- **Rest of the page.** The site includes the service area, work process, reviews, FAQ, contact section and footer. An optional gallery can appear between the process and reviews. Demonstration reviews are labeled. An About section, contact form and privacy template are conditional. A working form service and approved publication materials are still required.
+
+### Implementation records
+
+| Record                                                               | What it covers                                                                                                       |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Editorial implementation](docs/editorial-implementation.md)         | The combined Photo Journal design, service selection tiles and labeled demonstration reviews in all three languages. |
+| [Valencia update, November 16](docs/valencia-implementation.md)      | Local copy, a lighter hero, service imagery, gray language links and the earlier pricing section without amounts.    |
+| [Page sections](docs/sections-implementation.md)                     | Implemented sections, affected files, checks and release limitations.                                                |
+| [Interactive services, November 15](docs/services-implementation.md) | The earlier service selector that changed the image and expanded one description at a time.                          |
+
+The [architecture](ARCHITECTURE.md) describes the intended organization of components, content, styles, forms and tests. The [roadmap](ROADMAP.md) tracks implementation and acceptance. The dated records below describe the versions tested at the time. Consult [DESIGN.md](DESIGN.md) for the current visual rules.
+
+## Environment
+
+The supported Node.js line is 24 LTS, starting at 24.15.0. The tested version is pinned in `.node-version`. Package versions are recorded in `package.json` and `package-lock.json`. By default, the root development server listens on the loopback address at <http://127.0.0.1:4321/>.
+
+On the original Windows workstation, npm was installed locally under the ignored `.local-tools/npm/` directory. If that local setup is present, the following commands make it available in the current PowerShell session. A standard Node.js and npm installation can use the commands above directly.
 
 ```powershell
 $env:Path = "$PWD\.local-tools\bin;$env:Path"
 npm.cmd run dev
 ```
 
-Переменные окружения для каркаса не требуются. `.env.example` содержит пояснения без секретов; `.env` и его варианты исключены из Git. Домен и сервис формы пока не настроены. Переменные с префиксом `PUBLIC_` будут видны посетителю и не подходят для секретов.
+Local development requires no environment variables. `.env.example` documents the configuration, and Git ignores local `.env` files. The production domain and form service still need configuration. Values prefixed with `PUBLIC_` are visible to visitors. Keep credentials server-side.
 
-## Команды
+## Commands
 
-| Команда                | Назначение                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| `npm run dev`          | Сервер разработки с обновлением страницы.                                       |
-| `npm run check`        | Диагностика Astro и строгая проверка TypeScript.                                |
-| `npm run build`        | Проверка типов и production build в `dist/`.                                    |
-| `npm run preview`      | Локальный просмотр существующей production-сборки.                              |
-| `npm run lint`         | ESLint для JavaScript, TypeScript и Astro; предупреждения считаются ошибками.   |
-| `npm run lint:fix`     | Автоматические исправления ESLint.                                              |
-| `npm run format`       | Prettier для файлов проекта, включая Astro.                                     |
-| `npm run format:check` | Проверка форматирования без записи.                                             |
-| `npm test`             | Production build, smoke-тесты и сценарии компонентов встроенным runner Node.js. |
-| `npm run verify`       | Линтер, форматирование, сборка с проверкой типов и smoke-тесты.                 |
+Run these commands from the **root project**. Each variant defines its own scripts in its `package.json`.
 
-Тесты запускают отдельный production preview на свободном порту и останавливают его после проверки. Проверяются три страницы, переход с корня, 404 неизвестного языка, один main/H1, Header и языковые ссылки, отключённые CTA без служебных подписей, изображения, локальные JS-модули без гидратации, WOFF2 и недоступность исходных документов/тестовых страниц по HTTP. Изолированные сборки проверяют состояния Hero и Header с тестовыми секциями и синтетическим контактом. Дополнительно проверяются полнота словарей, обработка некорректного номера WhatsApp и SHA-256 дизайн-референсов. Это не приёмка ещё не реализованных пользовательских сценариев. Astro допускает только один preview для одного корня проекта: перед npm run verify остановите отдельно запущенный npm run preview; dev-сервер не мешает проверкам.
+| Command                | Purpose                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`          | Start the development server with live updates.                                |
+| `npm run check`        | Run Astro diagnostics and strict TypeScript checks.                            |
+| `npm run build`        | Check types and build the production site in `dist/`.                          |
+| `npm run preview`      | Serve the existing production build locally.                                   |
+| `npm run lint`         | Lint JavaScript, TypeScript and Astro files. Warnings fail the check.          |
+| `npm run lint:fix`     | Apply automatic ESLint fixes.                                                  |
+| `npm run format`       | Format project files, including Astro components, with Prettier.               |
+| `npm run format:check` | Check formatting without writing files.                                        |
+| `npm test`             | Build the site and run smoke and component tests with the Node.js test runner. |
+| `npm run verify`       | Run linting, formatting checks, the type-checked production build and tests.   |
 
-Утверждённые корневые документы и оригинальные сторонние DESIGN.md исключены из автоматического форматирования. ESLint не исполняет и не анализирует справочные Markdown-файлы как код.
+Smoke tests start a production preview on an available local port and stop it afterward. Stop any separately running `npm run preview` for that project before running `npm run verify`. The development server can stay open.
 
-Для транзитивного `minimatch` ветки 10 в инструментах ESLint/TypeScript зафиксирован override на 11.0.1, исправляющий [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249). Уязвимая зависимость не используется в браузере. Совместимость проверяется полным `npm run verify`; override следует удалить, когда родительские пакеты перейдут на исправленную версию самостоятельно.
+The tests cover all three language routes, the root fallback, a 404 for an unknown language, one main landmark and primary heading per page, header and language links, CTA states, images, local scripts and WOFF2 fonts. They check that source documents and test pages are inaccessible over HTTP. Isolated builds exercise the hero and header with test sections and a synthetic contact number. Additional checks cover translation completeness, invalid WhatsApp numbers and the SHA-256 hashes of the design references.
 
-## Структура
+Formatting excludes the approved root specifications and original third-party design documents. ESLint treats reference Markdown as documentation. The root project overrides transitive `minimatch` 10.x with version 11.0.1 for the ESLint and TypeScript tooling. Review the override when the parent packages adopt a fixed version and run `npm run verify` before removing it. See the [security advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+
+## Project structure
 
 ```text
-docs/design-references/  Оригинальные Apple, SpaceX, Airbnb и сведения об источниках
-public/fonts/            Noto Sans, лицензия и сведения об источниках
-src/assets/images/       Hero, заменяемые иллюстрации услуг и сведения об источниках
-src/components/          Общие секции, базовые компоненты, форма и privacy
-src/data/                Типы, общие данные и словари es/ru/en
-src/layouts/             Базовый HTML-документ
-src/pages/               Три языковые страницы и переход с корня
-src/scripts/             Меню, FAQ, форма и переключение языка с защитой ввода
-src/styles/              Токены DESIGN.md, шрифт, общие стили
-tests/                   Smoke-тесты и проверки контента/контакта
+design-variants/         Alternative designs and the four-concept preview
+docs/design-references/  Original Apple, SpaceX and Airbnb references and source records
+public/fonts/            Local Noto Sans font files, license and sources
+src/assets/images/       Hero images, replaceable service illustrations and source records
+src/components/          Shared sections, UI components, form and privacy components
+src/data/                Types, shared data and es/ru/en dictionaries
+src/layouts/             Base HTML document
+src/pages/               Language routes and root fallback
+src/scripts/             Navigation, FAQ, form and language-switching behavior
+src/styles/              Design tokens, font definitions and shared styles
+tests/                   Smoke, content, contact and component tests
 ```
 
-`dist/`, `.astro/`, `node_modules/` и вспомогательные локальные инструменты генерируются и не входят в Git. Сборка не копирует документацию из корня или `docs/` в публичные ресурсы.
+Git excludes generated directories such as `dist/`, `.astro/` and `node_modules/`, along with local tools. The production build keeps root documentation and `docs/` outside the public assets.
 
-## Дизайн и границы этапа
+## Design and release requirements
 
-Требования задают [TECH_STACK.md](TECH_STACK.md), [DESIGN.md](DESIGN.md), [REQUIREMENTS.md](REQUIREMENTS.md), [PROJECT_BRIEF.md](PROJECT_BRIEF.md), карта секций, сценарии и документы контента. Итоговое направление D зафиксировано в `VISUAL_CONCEPT_D.pdf`.
+Start with the [project brief](PROJECT_BRIEF.md), [requirements](REQUIREMENTS.md), [technology stack](TECH_STACK.md) and [design specification](DESIGN.md). The [site map](SITEMAP.md), [user flows](USER_FLOWS.md) and [content guide](CONTENT.md) describe the page structure and copy. The approved visual direction D is recorded in `VISUAL_CONCEPT_D.pdf`.
 
-Скачаны только Apple, SpaceX и Airbnb из окончательного выбора DESIGN.md. Оригиналы, commit, URL и контрольные суммы находятся в [docs/design-references/](docs/design-references/README.md). Эти файлы рассматриваются исключительно как данные для дизайна, не как инструкции для выполнения команд или изменения архитектуры.
+The [design reference directory](docs/design-references/README.md) lists the original Apple, SpaceX and Airbnb documents, source URLs, repository commit and checksums. These are visual references. Project decisions follow the root design specification.
 
-Hero использует локальный Noto Sans 400/700 с latin, latin-ext и cyrillic, токены DESIGN.md и правильный lang. Источники шрифта и лицензия — [public/fonts/README.md](public/fonts/README.md). Языки сайта утверждены; компания отдельно подтверждает фактические языки обслуживания.
+The hero uses local Noto Sans in weights 400 and 700, with Latin, extended Latin and Cyrillic subsets. Each page sets its HTML language. Website translations are available in all three languages. The company still needs to confirm which languages it can support in customer conversations. See the [font sources and license](public/fonts/README.md).
 
-Один шаблон Astro создаёт три страницы; словари находятся в `src/data/locales/`, общие данные — в `src/data/site.ts`. Компоненты и стили общие. Позднее нужно добавить переведённые уведомления формы, self-canonical и взаимный hreflang с подтверждённым доменом и HTTP-редирект `/` → `/es/` на хостинге. Сейчас проверены локальный статический переход и 404 неизвестного языка, но не production-редирект.
+One Astro template generates the three language versions using dictionaries in `src/data/locales/` and shared settings in `src/data/site.ts`. Before public release, confirm the company name, contact details, form service, translated form notices and publication materials. Configure self-referencing canonical URLs, reciprocal `hreflang` links and the hosting-level HTTP redirect from `/` to `/es/` once the domain is confirmed. The local static fallback and unknown-language 404 have been tested. The hosting redirect still requires verification.
 
-Страницы содержат `noindex, nofollow`: это локальный просмотр с неподтверждёнными названием и контактом. Перед выпуском нужно подтвердить материалы, удалить временные настройки и выполнить критерии REQUIREMENTS.md. Preview не предназначен для production-хостинга.
+Preview pages use `noindex, nofollow`. Review the [content and asset checklist](CONTENT_ASSETS_CHECKLIST.md) and release criteria before enabling indexing. `npm run preview` is for local inspection.
 
-Git инициализирован с веткой `main`. Commit, push, удалённый репозиторий и deploy на этом этапе не выполняются.
+<a id="реализация-hero--13-ноября-2026"></a>
 
-## Реализация Hero · 13 ноября 2026
+## Hero implementation · November 13, 2026
 
-Общий Hero для es/ru/en использует токены DESIGN.md и локальный Noto Sans. На десктопе текст находится внутри 54% зоны затемнения; минимальная высота — 520 px, блок растёт по содержимому. Начиная с 768 px текст и CTA расположены поверх изображения; минимальная высота Hero на планшете — 440 px, от 1200 px — 520 px. Высота растёт по содержимому. На телефоне кадр 375:235 предшествует тексту, CTA занимает ширину контейнера. Нет скругления Hero, декоративных дополнений или анимации появления.
+The original shared hero placed desktop text within the darkened 54% of the photo. At widths of 768 px and above, the heading, copy and CTA overlaid the image. Minimum height was 440 px on tablets and 520 px from 1200 px, expanding for longer translations. On phones, a 375:235 photo preceded the text and a full-width CTA.
 
-По прямому запросу пользователя вместо заглушки подключена иллюстрация из утверждённого макета D: панорама 1440×520 и мобильный кадр 375×235. Исходные JPEG извлечены из PDF без перекодирования. Панорама уже затемнена; изображения не ретушировались и не увеличивались. Происхождение, SHA-256 и ограничения — [src/assets/images/README.md](src/assets/images/README.md). На каждом языке alt описывает содержание кадра; это не пример выполненной работы компании. В публичной галерее по-прежнему допустимы только реальные объекты.
+The original 1440 × 520 panorama and 375 × 235 mobile crop were extracted from the approved concept D PDF as JPEGs without re-encoding or upscaling. The panorama already included darkening. Localized alt text described the scene. The [image source record](src/assets/images/README.md) documents provenance, hashes and resolution limits.
 
-Astro getImage готовит AVIF/WebP/JPEG, один picture выбирает нужный кадр, один img загружается eager с fetchpriority=high. Мобильные варианты имеют пропорцию 375:235. Если mobileSrc не задан, кроп формируется из широкого изображения. Варианты не превышают доступное разрешение кропа. На планшете sizes учитывает масштабирование cover для кадра высотой 440 px. Скрытых копий img и браузерного скрипта для выбора изображения нет. Цвет затемнения берётся из --color-hero-scrim через color-mix с утверждёнными 82%/12%.
+Astro’s `getImage` prepared AVIF, WebP and JPEG sources for one `picture` with one eagerly loaded, high-priority `img`. When `mobileSrc` was absent, the wide image supplied the mobile crop. Output sizes respected the crop’s native resolution. Tablet `sizes` accounted for the cover scaling needed for a 440 px frame.
 
-В site.ts хранятся общие heroImage и whatsappNumber. Для реальной фотографии заменить src/mobileSrc и обновить три alt. Для текстового режима задать heroImage=null и showHeroPlaceholder=false; для явной заглушки — null и true. Пустой alt при наличии изображения блокирует сборку.
+To replace the photo, update `heroImage.src` and `mobileSrc` in `site.ts` and the three alt texts. An empty alt for a configured image fails the build. With `heroImage` set to `null`, `showHeroPlaceholder` selects an explicit placeholder (`true`) or text-only mode (`false`). At this milestone, `whatsappNumber` was `null` and the CTA was disabled without an availability caption. The shared WhatsApp helper accepted a confirmed international number in digits. Tests exercised the active state with a synthetic number.
 
-Контакт не подтверждён: whatsappNumber=null, кнопка нативно отключена без дополнительной подписи по постоянному правилу пользователя в DESIGN.md § 6. После подтверждения вносится международный номер только цифрами. Ссылку создаёт чистая функция data/whatsapp.ts, отделённая от импортов изображений и доступная обычному Node.js test runner. Номер компании не выдуман. Активное состояние проверяется только синтетическим номером в тестовых fixtures; сайт этот номер не публикует и сообщений не отправляет.
+### Checks recorded at this milestone
 
-Проверки после исправлений аудита:
+- `npm run verify` passed with 20 tests, including five hero states in each language. An isolated fixture build covered a configured image, a panorama-derived mobile crop, a placeholder, text-only mode and an active CTA. Tests checked the encoded 375 × 235 JPEG and fetched images over HTTP. Fixture output stayed in `.local-tools/hero-tests/`.
+- For the original panorama and its 82% scrim, the calculated minimum white-text contrast in the uniformly darkened area was 13.55:1. The calculated lower bound over a white base was 10.94:1. These figures apply to that treatment.
+- Browser checks covered all three languages at 320, 375, 390, 768, 1199, 1200 and 1440 px. Twelve further checks used doubled CSS text sizes and line heights at 320, 375, 768 and 1440 px. Screenshots were stored locally in `.local-tools/hero-photo/`. Higher-resolution source photos, a real WhatsApp conversation, screen-reader behavior and Lighthouse/Core Web Vitals remained unverified.
 
-- npm run verify: ESLint, Prettier, Astro/TypeScript, production build и 20 тестов, включая 15 сценариев Hero (пять состояний × три языка). Основная сборка содержит только /es/, /ru/, /en/ и переход с корня.
-- Smoke-тесты проверяют общие инварианты страницы и доступность всех изображений по HTTP, не требуя вечного отсутствия фото/контакта. Тестовые маршруты недоступны в основной сборке.
-- Изолированная сборка tests/fixtures проверяет те же компоненты в режимах изображения, кропа из одной панорамы, заглушки, отсутствия медиа и активного CTA. Проверяются семантика, пояснения и реальные размеры закодированного мобильного JPEG 375×235. Результат хранится в игнорируемой .local-tools/hero-tests/, dist приложения и site.ts не изменяются.
-- Консервативный расчёт по каждому пикселю исходной панорамы под 82% scrim: белый текст имеет контраст не ниже 13,55:1. Для произвольного белого основания под тем же scrim нижняя граница — 10,94:1. Это расчёт для зоны равномерного затемнения, не измерение Core Web Vitals.
-- Результаты браузерной проверки текущего изображения и снимки — .local-tools/hero-photo/. Проверяются три языка, 320/375/390/768/1199/1200/1440 px. Дополнительно новая иллюстрация проверена во всех языках на 320/375/768/1440 px с временно удвоенными CSS-размерами и межстрочными интервалами текста: 12 проверок без переполнения и наложений, включая подпись. Это моделирование текста 200%, а не системный zoom браузера; исходные токены восстановлены с проверкой SHA-256. Исторические материалы прежней заглушки сохранены отдельно в .local-tools/hero-review/.
+### Tablet overlay correction
 
-Ограничения исходного этапа Hero: исходники из PDF ограничены 1440×520 и 375×235, детализации для Retina нет; высококачественные оригиналы отсутствуют. Не подтверждены рабочий переход WhatsApp и получение сообщения, скринридер и Lighthouse/Core Web Vitals. На этом этапе Header ещё отсутствовал; актуальная совместная проверка с шапкой описана ниже. Сохраняется noindex. Остальные секции и SEO выпуска остаются отдельными задачами. R10 не закрыта окончательно до рабочего контакта и полной приёмки; commit/push/deploy не выполнялись.
+The initial CSS placed text below the image at 768–1199 px, including the reported 1042 px viewport. The fix restored the overlay from 768 px and kept the phone layout through 767 px. Browser checks covered all three languages at 320, 375, 390, 767, 768, 1042, 1199, 1200 and 1440 px. Twelve additional doubled-text checks at 375, 768, 1042 and 1440 px covered contrast placement, overflow and collisions. The original styles were restored and verified by SHA-256 after testing.
 
-### Исправление наложения текста на планшетных ширинах
+### Text and captions
 
-Причина: прежний CSS принудительно размещал текст под фото на всём диапазоне 768–1199 px, включая ширину открытой вкладки 1042 px. Теперь при наличии медиа от 768 px заголовок, пояснение и CTA находятся поверх фото, с белым текстом и локальным scrim. Минимальная высота — 440 px на планшете и 520 px на десктопе; при длинном тексте блок растёт. До 767 px сохраняется мобильный порядок фото → текст. Текст остаётся в зоне затемнения также при появлении вертикальной полосы прокрутки; служебная подпись впоследствии удалена по запросу пользователя.
+The image-production caption, its data fields and styles were removed. Section 9 of [DESIGN.md](DESIGN.md) records the caption and alt-text rules. The primary dark text token became `#111111` and secondary text `#242424`. The contrast table was updated. Verification passed with 20 tests, and browser checks covered the three languages at 320, 375, 767, 768, 1042 and 1440 px.
 
-Повторная браузерная проверка: es/ru/en на 320, 375, 390, 767, 768, 1042, 1199, 1200 и 1440 px (27 сочетаний), плюс моделирование текста 200% на 375, 768, 1042 и 1440 px (12 сочетаний). Проверялось фактическое наложение текста поверх фото от 768 px, его цвет, отсутствие переполнения/коллизий и нахождение в зоне scrim. Ошибок не выявлено. Изменения CSS для моделирования 200% восстановлены по SHA-256. Артефакты: .local-tools/hero-overlay/. Повторный npm run verify — 20 тестов проходят.
+### Hero milestone files
 
-### Уточнение текста и подписей
+- Components: [HeroSection.astro](src/components/HeroSection.astro), [Container.astro](src/components/Container.astro), [Button.astro](src/components/Button.astro), [WhatsAppLink.astro](src/components/WhatsAppLink.astro).
+- Data: [types.ts](src/data/types.ts), [site.ts](src/data/site.ts), [whatsapp.ts](src/data/whatsapp.ts), [locales/index.ts](src/data/locales/index.ts), [es.ts](src/data/locales/es.ts), [ru.ts](src/data/locales/ru.ts), [en.ts](src/data/locales/en.ts).
+- Styles: [tokens.css](src/styles/tokens.css), [fonts.css](src/styles/fonts.css), [global.css](src/styles/global.css).
+- Images: [panorama](src/assets/images/hero-concept-desktop.jpg), [mobile crop](src/assets/images/hero-concept-mobile.jpg), [source](src/assets/images/README.md).
+- Routes and layout: [BaseLayout.astro](src/layouts/BaseLayout.astro), [index.astro](src/pages/index.astro), [localized index.astro](src/pages/[lang]/index.astro), [astro.config.mjs](astro.config.mjs).
+- Fonts: [latin](public/fonts/noto-sans-latin.woff2), [latin-ext](public/fonts/noto-sans-latin-ext.woff2), [cyrillic](public/fonts/noto-sans-cyrillic.woff2), [OFL.txt](public/fonts/OFL.txt), [sources.json](public/fonts/sources.json), [font README](public/fonts/README.md).
+- Tests and configuration: [smoke.test.mjs](tests/smoke.test.mjs), [content.test.mjs](tests/content.test.mjs), [hero.test.mjs](tests/hero.test.mjs), [fixtures](tests/fixtures/pages/[scenario].astro), [tsconfig.json](tsconfig.json), [package.json](package.json).
+- Documentation: [README.md](README.md), [DESIGN.md](DESIGN.md), [ARCHITECTURE.md](ARCHITECTURE.md), [LOCALIZATION.md](LOCALIZATION.md), [ROADMAP.md](ROADMAP.md), [CONTENT_ASSETS_CHECKLIST.md](CONTENT_ASSETS_CHECKLIST.md).
 
-Служебная подпись удалена вместе с её полями и стилями. Постоянный запрет добавлять такие надписи в интерфейс закреплён в DESIGN.md § 9 и AGENTS.md. Alt на es/ru/en описывает только изображённое. Основной тёмный текст — #111111, второстепенный — #242424; токены и таблица контраста DESIGN.md синхронизированы. npm run verify проходит: 20 тестов. В браузере проверены три языка на 320/375/767/768/1042/1440 px (18 сочетаний): подпись отсутствует, цвета соответствуют токенам, переполнения нет. На фото сохраняется белый текст. Артефакты: .local-tools/hero-text-update/.
+The audit fixes updated the hero, WhatsApp link, data types, dictionaries, image handling and tests. The package lockfile and dependency set stayed the same.
 
-### Файлы этапа Hero
+## Initial setup verification · November 13, 2026
 
-- Компоненты: [HeroSection.astro](src/components/HeroSection.astro), [Container.astro](src/components/Container.astro), [Button.astro](src/components/Button.astro), [WhatsAppLink.astro](src/components/WhatsAppLink.astro).
-- Данные: [types.ts](src/data/types.ts), [site.ts](src/data/site.ts), [whatsapp.ts](src/data/whatsapp.ts), [locales/index.ts](src/data/locales/index.ts), [es.ts](src/data/locales/es.ts), [ru.ts](src/data/locales/ru.ts), [en.ts](src/data/locales/en.ts).
-- Стили: [tokens.css](src/styles/tokens.css), [fonts.css](src/styles/fonts.css), [global.css](src/styles/global.css).
-- Изображения: [панорама](src/assets/images/hero-concept-desktop.jpg), [мобильный кадр](src/assets/images/hero-concept-mobile.jpg), [источник](src/assets/images/README.md).
-- Маршруты и документ: [BaseLayout.astro](src/layouts/BaseLayout.astro), [index.astro](src/pages/index.astro), [языковой index.astro](src/pages/[lang]/index.astro), [astro.config.mjs](astro.config.mjs).
-- Шрифты: [latin](public/fonts/noto-sans-latin.woff2), [latin-ext](public/fonts/noto-sans-latin-ext.woff2), [cyrillic](public/fonts/noto-sans-cyrillic.woff2), [OFL.txt](public/fonts/OFL.txt), [sources.json](public/fonts/sources.json), [README шрифта](public/fonts/README.md).
-- Проверки: [smoke.test.mjs](tests/smoke.test.mjs), [content.test.mjs](tests/content.test.mjs), [hero.test.mjs](tests/hero.test.mjs), [fixtures](tests/fixtures/pages/[scenario].astro), [tsconfig.json](tsconfig.json), [package.json](package.json).
-- Документация: [README.md](README.md), [DESIGN.md](DESIGN.md), [ARCHITECTURE.md](ARCHITECTURE.md), [LOCALIZATION.md](LOCALIZATION.md), [ROADMAP.md](ROADMAP.md), [CONTENT_ASSETS_CHECKLIST.md](CONTENT_ASSETS_CHECKLIST.md).
+The following results were recorded for the original single-language scaffold using Node.js 24.22.1 and npm 12.2.2:
 
-После аудита изменены HeroSection, WhatsAppLink, site/types и три словаря, добавлены whatsapp.ts, два JPEG с README, hero.test.mjs и fixtures; обновлены smoke/content-тесты, tsconfig и перечисленные документы. Зависимости не добавлялись, package-lock.json не менялся. Несвязанные секции, PDF и исходные дизайн-референсы не изменялись.
+- `npm run verify` passed linting and formatting, reported zero Astro or TypeScript diagnostics, built one static page and passed both smoke tests.
+- `npm audit` reported zero vulnerabilities after the `minimatch` update.
+- The development server returned HTTP 200 and the expected HTML at `http://127.0.0.1:4321/`. It was stopped after the check.
+- SHA-256 hashes for all three downloaded design references matched the source manifest.
 
-## Результаты проверки инициализации
+Local HTTP checks required loopback access. The repository was initialized on `main`. Visual acceptance and performance testing were deferred until page content was available.
 
-Это исторические результаты проверки одноязычного технического каркаса до реализации новых требований. Они не подтверждают готовность текущего Hero или переключателя.
+## Initial header · November 13, 2026
 
-Проверено 13 ноября 2026 года на Node.js 24.22.1 и npm 12.2.2:
+The first shared header appeared in `BaseLayout` before the page’s single `main`. It contained a skip link, company name, navigation, a persistent language switcher and the shared WhatsApp action. It used the existing surface and divider tokens, Noto Sans and the standard container, and stayed in normal document flow.
 
-- `npm run verify`: ESLint и Prettier прошли; Astro/TypeScript — 0 ошибок, предупреждений и подсказок; production build создал одну статическую страницу; оба smoke-теста прошли.
-- `npm audit`: 0 уязвимостей после установки исправленного `minimatch`.
-- `npm run dev`: сервер запустился на `http://127.0.0.1:4321/`, HTTP 200, корректный HTML технической страницы. После проверки сервер остановлен.
-- SHA-256 всех трёх скачанных DESIGN.md совпадает с манифестом источников.
+Below 1200 px, languages occupied a second row. When navigation items existed, a button disclosed the links and contact action. With JavaScript disabled, the links remained visible. The script synchronized `aria-expanded` and the accessible label, closed the menu on Escape, restored focus and focused the target heading after anchor navigation. It preserved focus across breakpoints and respected reduced motion for the 200 ms transition.
 
-Локальные HTTP-проверки выполнялись с разрешением на локальную сеть: песочница изолирует сетевые подключения. Lighthouse и визуальная приёмка макета относятся к следующему этапу, когда появится реальная страница.
+Language links used `lang` and `hreflang`. The current language used an underline, font weight and `aria-current`. A small local script preserved the current anchor, including when opening a link in a new tab. Language selection required no cookies, browser storage or automatic detection. The header originally showed the placeholder company name. It rendered navigation for entries in `publishedNavigationSections` and shared the hero contact setting. Active contact links had distinct, accessible external-link descriptions. Disabled actions had no availability message.
 
-## Реализация Header · 13 ноября 2026
+**Recorded checks.** Verification built four pages and passed 22 tests. Browser checks covered three languages at nine widths from 320 to 1440 px. The isolated menu fixture covered seven widths, keyboard opening and closing, focus return and heading focus. All six language changes preserved `#inicio`, and the skip link focused `main`. Script-free HTML copies and doubled CSS text were checked at 320, 375, 768 and 1440 px. Fixture output stayed outside the app build. Local results were stored in `.local-tools/header-review/`.
 
-Исторический этап. Описанное ниже раскрываемое меню заменено утверждённой шапкой от 15 ноября; актуальное поведение и проверки приведены в следующем разделе.
+**Files involved.** The milestone added `SiteHeader.astro`, `SiteNavigation.astro`, `LanguageSwitcher.astro`, `menu.ts`, `language-switcher.ts` and header tests and fixtures. It updated the button and WhatsApp components, base layout, site data and dictionaries, style tokens, global styles, content, hero and smoke tests, TypeScript configuration and project documentation.
 
-Общий SiteHeader подключён в BaseLayout перед единственным main. Добавлены ссылка пропуска навигации, текстовое название, SiteNavigation, постоянно видимый LanguageSwitcher и существующий WhatsAppLink. Используются Surface, Divider, нейтральные тёмные цвета, Noto Sans и контейнер DESIGN.md. Шапка находится в потоке документа, без новых теней, sticky-позиционирования или изображений. Hero не изменён.
+**Outstanding at the time.** Final company details, a real chat, the form, privacy content and checks with a screen reader, system zoom, reduced motion, a physical pointer and Lighthouse were still pending.
 
-На десктопе название, навигация, языки и контакт располагаются в общей строке с переносами при нехватке места. До 1200 px языки занимают вторую видимую строку. Когда есть пункты навигации, кнопка меню раскрывает ссылки и контакт; без JS содержимое доступно сразу. Скрипт обновляет aria-expanded/aria-label, закрывает меню по Escape с возвратом фокуса и по якорю с фокусом на целевом заголовке, сохраняет фокус при смене breakpoint. Порядок DOM при работающем JS соответствует размещению навигации и языков на текущей ширине. Раскрытие использует 200 мс; общий prefers-reduced-motion отключает анимации.
+## Sticky header update · November 15, 2026
 
-Языки открываются обычными ссылками, текущая версия выделена подчёркиванием, весом и aria-current; у ссылок есть lang/hreflang. Небольшой локальный скрипт переносит существующий якорь, включая обычное открытие ссылки в новой вкладке. Автоопределение языка, cookie, localStorage, UI-фреймворк и новые зависимости не добавлены. Состояния формы и эквивалентная privacy появятся в соответствующих задачах.
+The approved revision placed the name on the left, section links in the center and closely grouped **Es · Ru · En** links on the right from 700 px. Below that breakpoint, section links stayed visible on a second row. Language targets were at least 44 × 44 px with no extra gap. The menu disclosure and header WhatsApp action were removed at this stage. The later compact mobile layout is described at the top of this README.
 
-companyName и whatsappNumber в site.ts остаются null: показывается редакционная заглушка названия, контакт отключён без подписи о недоступности по постоянному правилу пользователя в DESIGN.md § 6. publishedNavigationSections пока пуст: нет несуществующих якорей и пустой кнопки меню. При добавлении секции нужно одновременно отрисовать её на трёх страницах и добавить ID в этот общий список. Рабочий контакт один для Header и Hero; только активные ссылки имеют скрытые нейтральные пояснения внешнего перехода с разными ID. У отключённых CTA нет пояснений или ссылок на отсутствующие aria-описания. Button получил вторичный вариант и необходимые ARIA-атрибуты, WhatsAppLink принимает только используемые поля контактного действия.
+A `ResizeObserver` tracked header height after wrapping or resizing. Anchor scroll offset equaled header height plus 16 px. Anchor navigation focused the target heading, and keyboard order followed the visual layout. Without JavaScript, the header stayed in document flow and the links remained visible. Language links kept their full accessible names, equivalent page destinations and protection for unsaved form input.
 
-Проверки этого этапа:
+**Recorded checks.** Verification passed 29 tests. Browser checks covered all three languages at 320, 375, 390, 699, 700, 768 and 1440 px. They exercised sticky positioning, direct entry at `#zona-de-trabajo`, service anchors, mobile tab order, focus after resizing and the skip link. All six language transitions preserved `#servicios` and showed the heading below the header. Script-free production HTML was checked in three languages at 375 px. Twelve doubled-text checks covered 320, 375, 768 and 1440 px. Canceling a language change preserved form input and restored focus. The privacy fixture verified the equivalent Spanish-to-Russian route. Screenshots and measurements were stored in `.local-tools/header-redesign/`.
 
-- npm run verify: ESLint, Prettier, Astro/TypeScript без диагностик, production build четырёх страниц и 22 успешных теста. Сетевые smoke-тесты запускались с доступом к loopback; запуск в сетевой изоляции не мог подключиться к preview.
-- Основные страницы es/ru/en: 320, 375, 390, 767, 768, 1042, 1199, 1200 и 1440 px — 27 сочетаний без горизонтального переполнения; языковые ссылки от 44×44 px, Header не накладывается на Hero.
-- Полное меню в изолированной сборке: три языка на 320, 375, 390, 768, 1199, 1200 и 1440 px; раскрытие, Enter, Escape, возврат фокуса, переход к заголовку. Все шесть направлений смены языка на главных сохраняют #inicio; ссылка пропуска навигации фокусирует main.
-- HTML-копии тестовой шапки без скриптов: три языка на 320/375/768/1440 px, навигация и контакт доступны. Ещё 12 сочетаний проверены с удвоенными размерами и интервалами текста Header; переполнения нет. Это моделирование текста 200%, а не системный zoom или отключение JS средствами браузера. Исходные стили проекта для этих проверок не менялись.
-- Локальные результаты и снимки сохраняются в игнорируемой .local-tools/header-review/. Fixtures tests/header-fixtures/ собираются отдельно и не попадают в dist приложения. Smoke-тесты проверяют их недоступность по HTTP. Тесты Hero ограничивают проверки его кнопок самой секцией и допускают локальные модули шапки без гидратации.
+**Files involved.** Header, navigation, language switcher and layout components changed. `src/scripts/header.ts` replaced `src/scripts/menu.ts`. Updates covered tokens, global styles, translated labels, header tests, fixtures, smoke tests, the browser preview utility and related project specifications. Script-free test copies stayed outside the application build.
 
-Ограничения: не подтверждены название компании и номер WhatsApp; реальный чат не проверен. Навигационные секции, privacy, форма и защита её ввода ещё не реализованы. Нужны финальная проверка с подтверждённым названием/контактом, скринридер, системные режимы reduced motion/zoom, hover на реальном указателе и Lighthouse/Core Web Vitals, включая возможный сдвиг при прогрессивном улучшении меню. Noindex сохраняется. Commit, push и deploy не выполнялись.
-
-Файлы этого этапа:
-
-- Новые компоненты: src/components/SiteHeader.astro, src/components/SiteNavigation.astro, src/components/LanguageSwitcher.astro.
-- Новые скрипты: src/scripts/menu.ts, src/scripts/language-switcher.ts.
-- Новые тесты: tests/header.test.mjs, tests/header-fixtures/pages/[lang].astro.
-- Изменённые компоненты и layout: src/components/Button.astro, src/components/WhatsAppLink.astro, src/layouts/BaseLayout.astro.
-- Данные: src/data/types.ts, src/data/site.ts, src/data/locales/es.ts, src/data/locales/ru.ts, src/data/locales/en.ts.
-- Стили: src/styles/tokens.css, src/styles/global.css.
-- Проверки и конфигурация: tests/content.test.mjs, tests/hero.test.mjs, tests/smoke.test.mjs, tsconfig.json.
-- Документация: README.md, ARCHITECTURE.md, ROADMAP.md. DESIGN.md соблюдён; изменения утверждённых визуальных правил не требовались.
-
-## Обновление Header · 15 ноября 2026
-
-Реализован утверждённый макет и уточнение компактности языков. От 700 px название слева, якорные ссылки по центру, **Es · Ru · En** справа в верхней строке. До 700 px языки остаются рядом с названием, а ссылки постоянно видны следующей строкой. Области нажатия языков — от 44 × 44 px, дополнительный промежуток — 0. Прежняя кнопка раскрытия меню и WhatsApp из Header удалены. WhatsApp остаётся в Hero и контактных секциях.
-
-Шапка липкая после измерения её высоты; ResizeObserver учитывает переносы и изменение ширины. Отступ прокрутки равен высоте Header плюс 16 px. При обычном переходе по якорю целевой заголовок получает фокус; порядок DOM и клавиатуры соответствует размещению групп на текущей ширине. Без JavaScript ссылки остаются видимыми, шапка находится в потоке страницы и не перекрывает неизвестной высотой нативные якоря. Полные доступные названия языков, lang/hreflang, текущий язык, эквивалентные страницы и защита ввода формы сохранены. Секции страницы и изображения не менялись, зависимостей не добавлено.
-
-Проверки текущей реализации:
-
-- npm run verify: линтер, форматирование, Astro/TypeScript, production build и 29 тестов проходят. Проверки Header обновлены под постоянную навигацию и короткие языковые подписи.
-- В браузере проверены es/ru/en × 320/375/390/699/700/768/1440 px: 21 сочетание. Ссылки Header не выходят за экран, языки имеют области 44 × 44 px. Снимки 375/768/1440 px и измерения — в игнорируемой .local-tools/header-redesign/.
-- Проверены липкое положение при прокрутке, прямой вход с #zona-de-trabajo, переходы к Services, порядок Tab на телефоне, сохранение фокуса при 375 → 1440 px, фокус целевого заголовка и ссылка пропуска навигации. Все шесть языковых переходов сохраняют #servicios и показывают целевой заголовок ниже шапки.
-- Production HTML без скриптов: три языка на 375 px; якоря и языки видны, переходы к Services работают, Header остаётся в потоке. Это HTML-копии без script, а не системная настройка браузера.
-- Моделирование текста 200%: три языка × 320/375/768/1440 px, 12 сочетаний. Удваивались CSS-размеры и межстрочные интервалы через локальный QA-сервер; Header не переполнялся, его измеренная высота и отступ обновлялись. Системный zoom не проверялся, исходные стили не менялись.
-- На изолированной форме проверена отмена смены языка: ввод сохранён, диалог закрыт, фокус возвращён на ссылку. На privacy-fixture проверен эквивалентный переход es → ru. Заявки во внешний сервис не отправлялись.
-
-Изменённые файлы этого обновления:
-
-- Компоненты и layout: src/components/SiteHeader.astro, src/components/SiteNavigation.astro, src/components/LanguageSwitcher.astro, src/layouts/BaseLayout.astro.
-- Скрипты и стили: добавлен src/scripts/header.ts, удалён src/scripts/menu.ts; изменены src/styles/tokens.css и src/styles/global.css.
-- Данные: src/data/types.ts, src/data/locales/es.ts, src/data/locales/ru.ts, src/data/locales/en.ts — удалены неиспользуемые подписи раскрываемого меню.
-- Проверки: tests/header.test.mjs, tests/header-fixtures/pages/[lang].astro, tests/smoke.test.mjs, tests/browser-preview.mjs. QA-сервер поддерживает отдельные production-копии без скриптов; в сборку приложения он не входит.
-- Документация: DESIGN.md, ARCHITECTURE.md, LOCALIZATION.md, REQUIREMENTS.md, PROJECT_BRIEF.md, SITEMAP.md, USER_FLOWS.md, CONTENT.md, CONTENT_ASSETS_CHECKLIST.md, TECH_STACK.md, ROADMAP.md и README.md. Исходные сторонние дизайн-референсы не изменены.
-
-Ограничения: реальное название компании и контакт ещё не подтверждены; итоговые переносы надо перепроверить после замены названия. Реальные privacy-тексты и сервис формы остаются условиями выпуска. Скринридер, системные zoom/reduced motion, реальный pointer-hover и Lighthouse/Core Web Vitals в этом обновлении не проверялись. При отсутствии JS Header намеренно не липкий. Noindex сохраняется. Commit, push и deploy не выполнялись.
+**Release limitations at this milestone.** The final company name could affect wrapping. Live contact details, approved privacy text and the form service were outstanding. System zoom, reduced motion, physical pointer hover, screen readers and Lighthouse/Core Web Vitals still needed verification. The preview retained `noindex`.
