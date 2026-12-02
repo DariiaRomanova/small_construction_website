@@ -1,0 +1,59 @@
+{
+  "font": "PT Serif",
+  "retrievedOn": "2026-11-23",
+  "cssSourceUrl": "https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap",
+  "license": {
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/ptserif/OFL.txt",
+    "sha256": "ddf311c28ddf5a5ad9747649837346b67bed9d356789c3072bb27dbce49e514d"
+  },
+  "files": [
+    {
+      "file": "cyrillic-400.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRVQgYoZZY2vCFuvAFSzr-tdg.woff2",
+      "subset": "cyrillic",
+      "weight": "400",
+      "bytes": 22128,
+      "sha256": "050aee25e3462f72c4d357ee964b8df1801e701bae8af275b697581a87c04a48"
+    },
+    {
+      "file": "latin-ext-400.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRVQgYoZZY2vCFuvAFYzr-tdg.woff2",
+      "subset": "latin-ext",
+      "weight": "400",
+      "bytes": 21548,
+      "sha256": "2d7cdb9a975f016db59cb42a61df1b21889842b3ed4e2226f270f4b1349cf704"
+    },
+    {
+      "file": "latin-400.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRVQgYoZZY2vCFuvAFWzr8.woff2",
+      "subset": "latin",
+      "weight": "400",
+      "bytes": 33116,
+      "sha256": "4271064a37f3ffc0aac5f3806db8a72acc23e19447d1804e4e80d8796cbf6330"
+    },
+    {
+      "file": "cyrillic-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRSQgYoZZY2vCFuvAnt66qWVyvHpA.woff2",
+      "subset": "cyrillic",
+      "weight": "700",
+      "bytes": 20916,
+      "sha256": "bec4e724c49bde6d6b3f15038c8015f5dc7c810bdaadd3aee537ab72afc50e4a"
+    },
+    {
+      "file": "latin-ext-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRSQgYoZZY2vCFuvAnt66qcVyvHpA.woff2",
+      "subset": "latin-ext",
+      "weight": "700",
+      "bytes": 19492,
+      "sha256": "94cdabe31b8195f0691d18eda86ea1fed049be7cd21eea22c858ad6dd6cc306b"
+    },
+    {
+      "file": "latin-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/ptserif/v19/EJRSQgYoZZY2vCFuvAnt66qSVys.woff2",
+      "subset": "latin",
+      "weight": "700",
+      "bytes": 29588,
+      "sha256": "bf23a7a4eebedbb87d4084a69496b29815914a18e339a00f5dc73a03c9c9328f"
+    }
+  ]
+}

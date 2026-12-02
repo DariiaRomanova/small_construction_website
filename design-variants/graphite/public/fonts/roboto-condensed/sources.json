@@ -1,0 +1,35 @@
+{
+  "font": "Roboto Condensed",
+  "retrievedOn": "2026-11-23",
+  "cssSourceUrl": "https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400..700&display=swap",
+  "license": {
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/robotocondensed/OFL.txt",
+    "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6"
+  },
+  "files": [
+    {
+      "file": "cyrillic-400-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19a7DRs5.woff2",
+      "subset": "cyrillic",
+      "weight": "400 700",
+      "bytes": 28864,
+      "sha256": "952fba48c212d73793dddc1a4b0589dd8098a335b58babe50dd3e9e03c223c51"
+    },
+    {
+      "file": "latin-ext-400-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19y7DRs5.woff2",
+      "subset": "latin-ext",
+      "weight": "400 700",
+      "bytes": 33964,
+      "sha256": "4a44e6b11ccc88bc6a1cb2abb313d99dea08824417d05e0e171d06ef26ee381b"
+    },
+    {
+      "file": "latin-400-700.woff2",
+      "sourceUrl": "https://fonts.gstatic.com/s/robotocondensed/v31/ieVl2ZhZI2eCN5jzbjEETS9weq8-19K7DQ.woff2",
+      "subset": "latin",
+      "weight": "400 700",
+      "bytes": 51412,
+      "sha256": "8d230115e58faa2ed303bee567b91d1a792e0c958a0118998b53648b2ab7c057"
+    }
+  ]
+}

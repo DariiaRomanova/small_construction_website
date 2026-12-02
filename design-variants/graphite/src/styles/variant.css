@@ -1,0 +1,168 @@
+body[data-design] h1,
+body[data-design] h2 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+}
+body[data-design] .eyebrow::before {
+  display: none;
+}
+body[data-design] #inicio.hero .eyebrow {
+  color: var(--color-action);
+}
+body[data-design] #inicio.hero h1 {
+  overflow-wrap: normal;
+}
+body[data-design] #inicio.hero .button--hero {
+  width: auto;
+}
+body[data-design] .button:not(.button--secondary),
+body[data-design] .steps__number,
+body[data-design] .reviews__initial {
+  color: var(--color-action-contrast);
+}
+body[data-design] .services__tile {
+  padding: 0;
+}
+body[data-design] .services__thumbnail {
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+body[data-design] .services__tile-copy {
+  padding: var(--space-4);
+}
+body[data-design] .reviews {
+  background: var(--color-section);
+}
+body[data-design] .reviews__demo {
+  background: var(--color-surface);
+}
+body[data-design] .steps > li {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-divider);
+}
+body[data-design] .steps__number {
+  background: none;
+  color: var(--color-action);
+  border-radius: 0;
+  justify-content: start;
+  font-family: var(--font-heading-family);
+  font-size: 30px;
+  font-weight: var(--font-heading-weight);
+}
+body[data-design] .steps > li:hover .steps__number {
+  background: none;
+}
+body[data-design] .dark-surface .text-link {
+  color: var(--color-text-inverse);
+}
+body[data-design] .dark-surface .text-link:hover {
+  background: color-mix(in srgb, var(--color-text-inverse) 15%, transparent);
+}
+@media (max-width: 767px) {
+  body[data-design] .steps > li {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: var(--space-8) minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+  body[data-design] .steps__number {
+    position: static;
+    grid-row: span 2;
+    width: var(--space-8);
+    height: var(--space-8);
+    margin: 0;
+  }
+  body[data-design] .steps > li > p {
+    grid-column: 2;
+  }
+}
+
+body[data-design] {
+  color-scheme: dark;
+}
+body[data-design] h1,
+body[data-design] h2,
+body[data-design] .services__tile-copy strong {
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+body[data-design] #inicio.hero.hero--media {
+  display: grid;
+  min-height: 570px;
+  color: var(--color-text-inverse);
+  background: var(--color-dark);
+}
+body[data-design] #inicio.hero--media .hero__media {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+}
+body[data-design] #inicio.hero--media .hero__media::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(
+    90deg,
+    rgb(16 23 34 / 93%),
+    rgb(16 23 34 / 70%) 42%,
+    rgb(16 23 34 / 12%)
+  );
+}
+body[data-design] #inicio.hero--media .hero__container {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 1fr);
+}
+body[data-design] #inicio.hero--media .hero__copy {
+  max-width: 720px;
+}
+body[data-design] #inicio.hero h1 {
+  font-size: clamp(38px, 12vw, 48px);
+  line-height: 1.04;
+  max-width: 100%;
+}
+body[data-design] #inicio.hero .hero__description {
+  color: var(--color-text-inverse);
+  max-width: 44ch;
+}
+body[data-design] #inicio.hero .hero__action {
+  max-width: none;
+  justify-self: stretch;
+}
+body[data-design] .services__tile-copy strong {
+  font-family: var(--font-heading-family);
+  font-size: 22px;
+  line-height: 28px;
+}
+body[data-design] .services__tile-price {
+  color: var(--color-action);
+}
+body[data-design] .services__thumbnail {
+  aspect-ratio: 5 / 4;
+}
+body[data-design] .area__copy {
+  order: -1;
+}
+@media (min-width: 768px) {
+  body[data-design] #inicio.hero h1 {
+    font-size: 64px;
+    max-width: 18ch;
+  }
+}
+@media (min-width: 1200px) {
+  body[data-design] #inicio.hero h1 {
+    font-size: 72px;
+  }
+}
+@media (max-width: 767px) {
+  body[data-design] .area__copy {
+    order: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  body[data-design] .services__tile-copy strong {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}

@@ -1,0 +1,129 @@
+---
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import ContactForm from './ContactForm.astro';
+import EditorialImage from './EditorialImage.astro';
+import type { ImageMetadata } from 'astro';
+import { getWhatsAppUrl } from '../data/whatsapp';
+import type {
+  ContactActionContent,
+  Locale,
+  SectionsContent,
+} from '../data/types';
+interface Props {
+  lang: Locale;
+  content: SectionsContent;
+  contact: ContactActionContent;
+  whatsappNumber: string | null;
+  formEndpoint: string | null;
+  formNotice: string;
+  privacyReady: boolean;
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const {
+  lang,
+  content,
+  contact,
+  whatsappNumber,
+  formEndpoint,
+  formNotice,
+  privacyReady,
+  image,
+  imageAlt = '',
+} = Astro.props;
+const showForm = Boolean(formEndpoint && formNotice && privacyReady);
+---
+
+<section
+  id="contacto"
+  class="page-section contact-section dark-surface"
+  aria-labelledby="contact-title"
+>
+  <Container>
+    <div
+      class:list={[
+        'contact',
+        { 'contact--columns': showForm || Boolean(image) },
+      ]}
+    >
+      {!showForm && image && (
+        <figure class="contact__photo" data-enter="left">
+          <EditorialImage
+            image={image}
+            alt={imageAlt}
+            sizes="auto, (min-width: 1440px) 628px, (min-width: 768px) 50vw, 100vw"
+          />
+        </figure>
+      )}
+      <div class="contact__copy" data-enter="right">
+        <SectionHeading
+          id="contact-title"
+          title={content.contact.title}
+          description={content.contact.text}
+          eyebrow={content.contact.eyebrow}
+        />
+        <div class="whatsapp-action">
+          <WhatsAppLink
+            number={whatsappNumber}
+            content={contact}
+            descriptionId="contact-hint"
+          />
+        </div>
+        {getWhatsAppUrl(whatsappNumber) && (
+          <p class="contact__number">
+            {content.contact.numberLabel}: +{whatsappNumber}
+          </p>
+        )}
+      </div>
+      {showForm && formEndpoint && (
+        <ContactForm
+          lang={lang}
+          content={content.form}
+          services={content.services.items}
+          endpoint={formEndpoint}
+          notice={formNotice}
+          privacyUrl={`/${lang}/privacy/`}
+          privacyLabel={content.contact.privacyLink}
+        />
+      )}
+    </div>
+  </Container>
+</section>
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-8) var(--grid-gap);
+    align-items: center;
+  }
+  .contact > div {
+    min-width: 0;
+  }
+  .contact :global(.section-heading) {
+    margin-bottom: var(--space-6);
+  }
+  .contact__copy :global(.section-heading p:not(.eyebrow)) {
+    color: var(--color-text-inverse);
+  }
+  .contact__photo {
+    min-width: 0;
+    margin: 0;
+    height: 235px;
+    overflow: hidden;
+  }
+  .page-section .contact__number {
+    max-width: none;
+    text-align: right;
+  }
+  @media (min-width: 768px) {
+    .contact--columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-10);
+    }
+    .contact__photo {
+      height: 100%;
+      min-height: 340px;
+    }
+  }
+</style>

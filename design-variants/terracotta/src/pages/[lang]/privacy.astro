@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PrivacyContent from '../../components/PrivacyContent.astro';
+import { content, locales } from '../../data/locales';
+import { privacyReady } from '../../data/site';
+import type { Locale } from '../../data/types';
+export function getStaticPaths() {
+  return privacyReady
+    ? locales.map((lang) => ({ params: { lang }, props: { lang } }))
+    : [];
+}
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const privacy = content[lang].sections.privacy;
+---
+
+<BaseLayout
+  lang={lang}
+  title={privacy.title}
+  description={privacy.title}
+  pagePath="privacy/"
+>
+  <PrivacyContent lang={lang} content={privacy} />
+</BaseLayout>

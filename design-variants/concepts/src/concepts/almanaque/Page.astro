@@ -1,0 +1,302 @@
+---
+import Base from '../../shared/Base.astro';
+import Img from '../../shared/Img.astro';
+import BeforeAfter from '../../shared/BeforeAfter.astro';
+import { href, locales, type Model } from '../../shared/model';
+import { copy } from './copy';
+import './almanaque.css';
+interface Props {
+  model: Model;
+}
+const { model: m } = Astro.props;
+const c = copy[m.lang];
+const { s, page } = m;
+const nav = [
+  ['#servicios', page.header.links.servicios],
+  ['#zona', page.header.links['zona-de-trabajo']],
+  ['#proceso', page.header.links['como-trabajamos']],
+  ...(m.reviews ? [['#opiniones', page.header.links.opiniones]] : []),
+  ...(m.faq ? [['#faq', m.faq.title]] : []),
+];
+const words = page.hero.title.split(' ');
+const last = words.pop();
+const lead = m.byId.fences;
+const rest = m.services.filter((x) => !x.primary);
+const hero = (await import('../../data/site')).site.heroImage;
+---
+
+<Base model={m} themeColor="#f3eee3" bodyClass="alm">
+  <div class="alm-top">
+    <div class="alm-wrap">
+      <span class="alm-label">{c.issue}</span>
+      <div class="alm-lang" role="group" aria-label={page.header.languageLabel}>
+        {locales.map((l) => (
+          <a
+            href={href('almanaque', l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === m.lang ? 'true' : undefined}
+            class="alm-label"
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <header class="alm-wrap alm-mast">
+    <p class="alm-mast__name">{m.company}</p>
+  </header>
+  <nav class="alm-nav" aria-label={page.header.navigationLabel}>
+    <div class="alm-wrap">
+      <ul class="alm-label">
+        {nav.map(([h, t]) => (
+          <li>
+            <a href={h}>{t}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="alm-wrap">
+      <section class="alm-cover">
+        <div class="alm-cover__text">
+          <span class="alm-label alm-cover__kicker">
+            {c.cover} — {page.hero.eyebrow}
+          </span>
+          <h1>
+            {words.join(' ')} <em>{last}</em>
+          </h1>
+          <p class="alm-cover__deck">{page.hero.description}</p>
+          <div class="alm-cover__cta">
+            <a class="alm-btn" href="#contacto" data-wa data-wa-text="">
+              {page.hero.cta} <span aria-hidden="true">→</span>
+            </a>
+            <a class="alm-link" href="#servicios">
+              {c.see} ↓
+            </a>
+          </div>
+        </div>
+        <figure class="alm-cover__fig">
+          {hero && (
+            <Img
+              src={hero.src}
+              alt={page.hero.imageAlt}
+              eager
+              sizes="(min-width: 900px) 33vw, 100vw"
+              widths={[600, 900, 1400]}
+            />
+          )}
+          <figcaption>{page.hero.imageAlt}</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <section class="alm-sec" id="servicios">
+      <div class="alm-wrap">
+        <div class="alm-sec__head">
+          <span class="alm-label">{c.inIssue}</span>
+          <h2>{s.services.title}</h2>
+          <p>{s.services.intro}</p>
+        </div>
+        <article class="alm-lead">
+          <div class="alm-lead__img">
+            <Img
+              src={lead.image}
+              alt={lead.imageAlt}
+              sizes="(min-width: 900px) 58vw, 100vw"
+            />
+          </div>
+          <div class="alm-lead__body">
+            <span class="alm-label" style="color:var(--accent)">
+              {c.lead} · {lead.no}
+            </span>
+            <h3>{lead.title}</h3>
+            <p>{lead.description}</p>
+            <p class="alm-est">
+              <strong>{s.services.estimateLabel}</strong>
+              {lead.estimate}
+            </p>
+            <p class="alm-price" style="margin-top:14px">
+              {s.services.samplePriceLabel}: {lead.price}
+            </p>
+            <a class="alm-link" href="#contacto" data-wa data-wa-text="">
+              {s.services.quoteLink} →
+            </a>
+          </div>
+        </article>
+        <div class="alm-idx">
+          {rest.map((x) => (
+            <details name="alm-idx">
+              <summary>
+                <span class="alm-idx__no">{x.no}</span>
+                <span class="alm-idx__t">{x.title}</span>
+                <span class="alm-idx__price alm-price">{x.price}</span>
+                <span class="alm-idx__sign" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <div class="alm-idx__body">
+                <figure>
+                  {x.id === 'clearing' ? (
+                    <BeforeAfter
+                      beforeImg={m.clearing.before}
+                      afterImg={m.clearing.after}
+                      alt={x.imageAlt}
+                      before={s.services.media.before}
+                      after={s.services.media.after}
+                      sliderLabel={`${s.services.media.before} / ${s.services.media.after}`}
+                    />
+                  ) : (
+                    <Img
+                      src={x.image}
+                      alt={x.imageAlt}
+                      sizes="(min-width: 900px) 40vw, 100vw"
+                      widths={[480, 800, 1200]}
+                    />
+                  )}
+                </figure>
+                <div class="alm-idx__txt">
+                  <p>{x.description}</p>
+                  <p class="alm-est">
+                    <strong>{s.services.estimateLabel}</strong>
+                    {x.estimate}
+                  </p>
+                  <a class="alm-link" href="#contacto" data-wa data-wa-text="">
+                    {s.services.quoteLink} →
+                  </a>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+        {m.sitePreview && <p class="alm-foot">{s.services.priceNote}</p>}
+      </div>
+    </section>
+
+    <section class="alm-sec" id="zona">
+      <div class="alm-wrap">
+        <div class="alm-area">
+          <p class="alm-area__big" aria-hidden="true">
+            {m.area}
+          </p>
+          <div class="alm-area__txt">
+            <span class="alm-label" style="color:var(--accent)">
+              {s.area.eyebrow}
+            </span>
+            <h3>{s.area.title}</h3>
+            <p>{s.area.description}</p>
+            <a class="alm-link" href="#contacto" data-wa data-wa-text="">
+              {s.area.cta} →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alm-sec" id="proceso">
+      <div class="alm-wrap">
+        <div class="alm-sec__head">
+          <span class="alm-label">{s.process.eyebrow}</span>
+          <h2>{s.process.title}</h2>
+        </div>
+        <ol class="alm-steps">
+          {s.process.steps.map((st, i) => (
+            <li>
+              <span class="alm-steps__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="alm-hint">
+          <span>{s.process.hint}</span>
+          <a class="alm-link" href="#contacto" data-wa data-wa-text="">
+            {s.process.cta} →
+          </a>
+        </p>
+      </div>
+    </section>
+
+    {m.reviews && (
+      <section class="alm-sec" id="opiniones">
+        <div class="alm-wrap">
+          <div class="alm-sec__head">
+            <span class="alm-label">{m.reviews.eyebrow}</span>
+            <h2>{m.reviews.title}</h2>
+          </div>
+          <ul class="alm-quotes">
+            {m.reviews.items.map((r) => (
+              <li>
+                <blockquote>
+                  <p>{r.text}</p>
+                  <footer>
+                    <strong>{r.author}</strong> · {m.byId[r.service].title}
+                    <span class="sr"> — {m.reviews!.authorHint}</span>
+                  </footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+          <p class="alm-demo">{m.reviews.demoLabel}</p>
+          <p class="alm-foot">{m.reviews.disclaimer}</p>
+        </div>
+      </section>
+    )}
+
+    {m.faq && (
+      <section class="alm-sec" id="faq">
+        <div class="alm-wrap alm-faq">
+          <div class="alm-faq__head">
+            <span class="alm-label" style="color:var(--accent)">
+              {m.faq.eyebrow}
+            </span>
+            <h2 style="font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.92;margin-top:14px">
+              {m.faq.title}
+            </h2>
+          </div>
+          <div class="alm-faq__list">
+            {m.faq.items.map((f) => (
+              <details>
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="alm-contact" id="contacto">
+      <div class="alm-wrap">
+        <span class="alm-label">{s.contact.eyebrow}</span>
+        <h2 id="contact-title">{s.contact.title}</h2>
+        <p>{s.contact.text}</p>
+        <a
+          class="alm-btn alm-btn--light"
+          href="#contacto"
+          data-wa
+          data-wa-text=""
+        >
+          {page.hero.cta} <span aria-hidden="true">→</span>
+        </a>
+        <div class="alm-colophon">
+          <span>
+            {c.colophon} · {m.company}
+          </span>
+          <span>{c.issue}</span>
+          <span>{c.preview}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="alm-stick">
+    <a class="alm-btn" href="#contacto" data-wa data-wa-text="">
+      {page.hero.cta} →
+    </a>
+  </div>
+</Base>

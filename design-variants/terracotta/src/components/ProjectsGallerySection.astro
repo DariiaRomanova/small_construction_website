@@ -1,0 +1,85 @@
+---
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import type {
+  ContactActionContent,
+  Locale,
+  Project,
+  SectionsContent,
+} from '../data/types';
+interface Props {
+  projects: readonly Project[];
+  lang: Locale;
+  content: SectionsContent['gallery'];
+  contact: ContactActionContent;
+  whatsappNumber: string | null;
+}
+const { projects, lang, content, contact, whatsappNumber } = Astro.props;
+// Guard at the component boundary as well as the publication registry.
+const photos = projects
+  .filter((p) => p.approved && p.real)
+  .flatMap((p) => p.photos);
+---
+
+{photos.length > 0 && (
+  <section
+    id="trabajos"
+    class="page-section page-section--muted"
+    aria-labelledby="gallery-title"
+  >
+    <Container>
+      <SectionHeading
+        id="gallery-title"
+        title={content.title}
+        description={content.intro}
+      />
+      <div class="gallery" data-enter="bottom">
+        {photos.map((photo, index) => (
+          <div
+            class:list={[
+              'gallery__item',
+              { 'gallery__item--featured': index % 3 === 0 },
+            ]}
+          >
+            <ProjectCard photo={photo} lang={lang} featured={index % 3 === 0} />
+          </div>
+        ))}
+      </div>
+      <div class="gallery__action whatsapp-action">
+        <WhatsAppLink
+          number={whatsappNumber}
+          content={{ ...contact, cta: content.cta }}
+          descriptionId="gallery-contact-hint"
+        />
+      </div>
+    </Container>
+  </section>
+)}
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--grid-gap);
+    align-items: start;
+  }
+  .gallery__item {
+    min-width: 0;
+  }
+  .gallery__action {
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 768px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1200px) {
+    .gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .gallery__item--featured {
+      grid-column: span 2;
+    }
+  }
+</style>

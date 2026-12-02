@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.astro/
+.local-tools/
+.npm-cache/
+coverage/
+design-variants/
+package-lock.json
+*.pdf
+
+# Existing approved documents are not rewritten by tooling.
+/PROJECT_BRIEF.md
+/REQUIREMENTS.md
+/DESIGN.md
+/TECH_STACK.md
+/COMPETITOR_RESEARCH.md
+/DESIGN_RESEARCH.md
+/CONTENT.md
+/CONTENT_ASSETS_CHECKLIST.md
+/SITEMAP.md
+/USER_FLOWS.md
+
+# Original third-party reference files stay byte-for-byte intact.
+docs/design-references/*/DESIGN.md

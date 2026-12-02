@@ -1,0 +1,506 @@
+---
+import Base from '../../shared/Base.astro';
+import Img from '../../shared/Img.astro';
+import BeforeAfter from '../../shared/BeforeAfter.astro';
+import { href, locales, type Model } from '../../shared/model';
+import { copy } from './copy';
+import './horizonte.css';
+interface Props {
+  model: Model;
+}
+const { model: m } = Astro.props;
+const c = copy[m.lang];
+const { s, page } = m;
+const nav = [
+  ['servicios', page.header.links.servicios],
+  ['zona', page.header.links['zona-de-trabajo']],
+  ['proceso', page.header.links['como-trabajamos']],
+  ...(m.reviews ? [['opiniones', page.header.links.opiniones]] : []),
+  ...(m.faq ? [['faq', m.faq.title]] : []),
+  ['contacto', s.contact.eyebrow],
+];
+const hero = (await import('../../data/site')).site.heroImage!;
+const fence = m.byId.fences;
+const rest = m.services.filter((x) => !x.primary);
+const words = page.hero.title.split(' ');
+const last = words.pop();
+const stepImgs = [m.byId.paths.image, m.byId.stone.image, m.byId.wells.image];
+const stepAlts = [
+  m.byId.paths.imageAlt,
+  m.byId.stone.imageAlt,
+  m.byId.wells.imageAlt,
+];
+---
+
+<Base model={m} themeColor="#0d100c" bodyClass="hz">
+  <div class="hz-progress" aria-hidden="true"></div>
+  <header class="hz-bar">
+    <a class="hz-bar__name" href="#main">
+      {m.company}
+    </a>
+    <nav class="hz-bar__nav" aria-label={page.header.navigationLabel}>
+      <ul>
+        {nav.map(([id, title]) => (
+          <li>
+            <a href={`#${id}`}>{title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hz-bar__right">
+      <div class="hz-lang" role="group" aria-label={page.header.languageLabel}>
+        {locales.map((l) => (
+          <a
+            href={href('horizonte', l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === m.lang ? 'true' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <details class="hz-menu" data-menu>
+        <summary>
+          <span class="o">{page.header.openMenu}</span>
+          <span class="x">{page.header.closeMenu}</span>
+        </summary>
+        <nav class="hz-menu__panel" aria-label={page.header.navigationLabel}>
+          <ul>
+            {nav.map(([id, t], i) => (
+              <li>
+                <a class="big" href={`#${id}`}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {t}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div
+            class="hz-lang"
+            role="group"
+            aria-label={page.header.languageLabel}
+            style="gap:8px"
+          >
+            {locales.map((l) => (
+              <a
+                href={href('horizonte', l)}
+                hreflang={l}
+                lang={l}
+                aria-current={l === m.lang ? 'true' : undefined}
+              >
+                {l.toUpperCase()}
+              </a>
+            ))}
+          </div>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hz-hero" data-chapter={page.hero.eyebrow}>
+      <div class="hz-hero__bg">
+        <Img
+          src={hero.src}
+          alt={page.hero.imageAlt}
+          eager
+          sizes="100vw"
+          widths={[800, 1200, 1800, 2087]}
+        />
+      </div>
+      <div class="hz-hero__in">
+        <p class="hz-kicker">{page.hero.eyebrow}</p>
+        <h1 class="hz-disp">
+          {words.join(' ')} <em>{last}</em>
+        </h1>
+        <p class="lead">{page.hero.description}</p>
+        <div class="hz-hero__cta">
+          <a class="hz-btn" href="#contacto" data-wa data-wa-text="">
+            {page.hero.cta}
+            <i aria-hidden="true">→</i>
+          </a>
+          <a class="hz-btn hz-btn--ghost" href="#servicios">
+            {s.services.title}
+          </a>
+        </div>
+      </div>
+      <p class="hz-hero__scroll">{c.scroll}</p>
+    </section>
+
+    <section class="hz-fence" id="fences" data-chapter={fence.title}>
+      <div class="hz-fence__bg">
+        <Img
+          src={fence.image}
+          alt={fence.imageAlt}
+          sizes="100vw"
+          widths={[800, 1200, 1600]}
+        />
+      </div>
+      <div class="hz-fence__in">
+        <span class="hz-fence__no" aria-hidden="true">
+          01
+        </span>
+        <p class="hz-kicker" style="margin-top:20px">
+          {c.fence}
+        </p>
+        <h2 class="hz-disp">{fence.title}</h2>
+        <p>{fence.description}</p>
+        <div class="hz-meta">
+          <span>
+            <b>{s.services.estimateLabel}</b>
+            {fence.estimate}
+          </span>
+          <span>
+            <b>{s.services.samplePriceLabel}</b>
+            {fence.price}
+          </span>
+        </div>
+        <a class="hz-btn" href="#contacto" data-wa data-wa-text="">
+          {s.services.quoteLink}
+          <i aria-hidden="true">→</i>
+        </a>
+      </div>
+    </section>
+
+    <section class="hz-sec" id="servicios" data-chapter={s.services.title}>
+      <div class="hz-wrap hz-sechead">
+        <div>
+          <p class="hz-kicker">{s.services.eyebrow}</p>
+          <h2 class="hz-disp">{s.services.title}</h2>
+        </div>
+        <p>{s.services.intro}</p>
+        <div class="hz-nav">
+          <button type="button" data-dir="-1" aria-label={c.prev}>
+            ←
+          </button>
+          <button type="button" data-dir="1" aria-label={c.next}>
+            →
+          </button>
+        </div>
+      </div>
+      <div
+        class="hz-strip"
+        data-strip
+        role="region"
+        aria-label={c.strip}
+        tabindex="0"
+      >
+        {rest.map((x) => (
+          <article class="hz-panel" data-panel>
+            {x.id === 'clearing' ? (
+              <BeforeAfter
+                beforeImg={m.clearing.before}
+                afterImg={m.clearing.after}
+                alt={x.imageAlt}
+                before={s.services.media.before}
+                after={s.services.media.after}
+                sliderLabel={`${s.services.media.before} / ${s.services.media.after}`}
+              />
+            ) : (
+              <div class="img">
+                <Img
+                  src={x.image}
+                  alt={x.imageAlt}
+                  sizes="(min-width: 900px) 76vw, 100vw"
+                  widths={[640, 1000, 1400]}
+                />
+              </div>
+            )}
+            {x.id === 'drainage' && (
+              <>
+                <div class="alt">
+                  <Img
+                    src={m.drainageInstallationImage}
+                    alt={s.services.media.drainageInstallationAlt}
+                    sizes="(min-width: 900px) 76vw, 100vw"
+                    widths={[640, 1000, 1400]}
+                  />
+                </div>
+                <button
+                  type="button"
+                  class="hz-toggle"
+                  aria-pressed="false"
+                  data-toggle
+                  data-a={s.services.media.installation}
+                  data-b={s.services.media.result}
+                >
+                  {s.services.media.installation}
+                </button>
+              </>
+            )}
+            <div class="hz-panel__cap">
+              <span class="hz-panel__no" aria-hidden="true">
+                {x.no}
+              </span>
+              <h3 class="hz-disp">{x.title}</h3>
+              <p class="hz-panel__txt">{x.description}</p>
+              <div class="hz-panel__foot">
+                <span>
+                  <strong>{s.services.estimateLabel}:</strong> {x.estimate}
+                </span>
+                <span>{x.price}</span>
+                <a class="hz-link" href="#contacto" data-wa data-wa-text="">
+                  {s.services.quoteLink} →
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {m.sitePreview && <p class="hz-note">{s.services.priceNote}</p>}
+    </section>
+
+    <section class="hz-area" id="zona" data-chapter={s.area.title}>
+      <div class="hz-area__bg">
+        <Img
+          src={m.byId.paths.image}
+          alt=""
+          sizes="100vw"
+          widths={[800, 1400, 1800]}
+        />
+      </div>
+      <div class="hz-wrap">
+        <p class="hz-kicker">{s.area.eyebrow}</p>
+        <p class="hz-area__big" aria-hidden="true">
+          {m.area}
+        </p>
+        <div class="hz-area__row">
+          <div>
+            <h2 class="hz-disp" style="font-size:clamp(1.3rem,2.6vw,2.2rem)">
+              {s.area.title}
+            </h2>
+          </div>
+          <div>
+            <p style="color:#d9cfb9;margin-bottom:24px">{s.area.description}</p>
+            <a class="hz-btn" href="#contacto" data-wa data-wa-text="">
+              {s.area.cta}
+              <i aria-hidden="true">→</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" data-chapter={s.process.title}>
+      {s.process.steps.map((st, i) => (
+        <div class="hz-step">
+          <div class="hz-step__bg">
+            <Img
+              src={stepImgs[i] ?? stepImgs[0]!}
+              alt={stepAlts[i] ?? ''}
+              sizes="100vw"
+              widths={[800, 1400, 1800]}
+            />
+          </div>
+          <div class="hz-step__in">
+            <span class="hz-step__n" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              {i === 0 && (
+                <p class="hz-kicker" style="margin-bottom:12px">
+                  {s.process.eyebrow} — {s.process.title}
+                </p>
+              )}
+              <h3 class="hz-disp">{st.title}</h3>
+              <p>{st.text}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+      <div class="hz-hint">
+        <span style="color:var(--mute)">{s.process.hint}</span>
+        <a class="hz-link" href="#contacto" data-wa data-wa-text="">
+          {s.process.cta} →
+        </a>
+      </div>
+    </section>
+
+    {m.reviews && (
+      <section
+        class="hz-sec hz-wrap"
+        id="opiniones"
+        data-chapter={m.reviews.title}
+      >
+        <div class="hz-sechead">
+          <div>
+            <p class="hz-kicker">{m.reviews.eyebrow}</p>
+            <h2 class="hz-disp">{m.reviews.title}</h2>
+          </div>
+        </div>
+        <div class="hz-quotes">
+          {m.reviews.items.map((r) => (
+            <figure>
+              <blockquote>“{r.text}”</blockquote>
+              <figcaption>
+                <b>{r.author}</b> · {m.byId[r.service].title}
+                <span class="sr"> — {m.reviews!.authorHint}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <span class="hz-demo">{m.reviews.demoLabel}</span>
+        <p class="hz-note" style="padding:12px 0 0">
+          {m.reviews.disclaimer}
+        </p>
+      </section>
+    )}
+
+    {m.faq && (
+      <section
+        class="hz-sec hz-wrap hz-faq"
+        id="faq"
+        data-chapter={m.faq.title}
+      >
+        <div class="hz-sechead">
+          <div>
+            <p class="hz-kicker">{m.faq.eyebrow}</p>
+            <h2 class="hz-disp">{m.faq.title}</h2>
+          </div>
+        </div>
+        {m.faq.items.map((f, i) => (
+          <details name="hz-faq">
+            <summary>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              {f.question}
+            </summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </section>
+    )}
+
+    <section class="hz-contact" id="contacto" data-chapter={s.contact.eyebrow}>
+      <div class="hz-contact__bg">
+        <Img
+          src={m.byId.stone.image}
+          alt=""
+          sizes="100vw"
+          widths={[800, 1400, 1800]}
+        />
+      </div>
+      <p class="hz-kicker">{s.contact.eyebrow}</p>
+      <h2 class="hz-disp" id="contact-title">
+        {s.contact.title}
+      </h2>
+      <p>{s.contact.text}</p>
+      <a class="hz-btn" href="#contacto" data-wa data-wa-text="">
+        {page.hero.cta}
+        <i aria-hidden="true">→</i>
+      </a>
+      <div class="hz-foot">
+        <span>{m.company}</span>
+        <span>{c.preview}</span>
+      </div>
+    </section>
+  </main>
+  <div class="hz-count" aria-hidden="true">
+    <span>{c.chapter}</span>
+    <b data-n>01</b>
+    <span>/</span>
+    <span data-total>00</span>
+  </div>
+</Base>
+
+<script>
+  // chapter counter
+  const chapters = [
+    ...document.querySelectorAll<HTMLElement>('[data-chapter]'),
+  ];
+  const n = document.querySelector('[data-n]')!,
+    total = document.querySelector('[data-total]')!;
+  total.textContent = String(chapters.length).padStart(2, '0');
+  const io = new IntersectionObserver(
+    (es) => {
+      for (const e of es)
+        if (e.isIntersecting)
+          n.textContent = String(
+            chapters.indexOf(e.target as HTMLElement) + 1,
+          ).padStart(2, '0');
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  chapters.forEach((c) => io.observe(c));
+  const header = document.querySelector<HTMLElement>('.hz-bar')!;
+  const menu = header.querySelector<HTMLDetailsElement>('[data-menu]')!;
+  const toggle = menu.querySelector('summary')!;
+  const wideNav = header.querySelector<HTMLElement>('.hz-bar__nav')!;
+  const wideScreen = matchMedia('(min-width: 87.5em)');
+  new ResizeObserver(() => {
+    document.body.style.setProperty(
+      '--hz-bar-height',
+      header.offsetHeight + 'px',
+    );
+  }).observe(header);
+
+  menu.addEventListener('toggle', () => {
+    if (menu.open && document.activeElement === toggle)
+      menu.querySelector<HTMLAnchorElement>('nav a')?.focus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      toggle.focus();
+    }
+  });
+  const closeOutside = (event: Event) => {
+    if (event.target instanceof Node && !menu.contains(event.target))
+      menu.open = false;
+  };
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('pointerdown', closeOutside);
+  header.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+      return;
+    const link =
+      event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link) return;
+    menu.open = false;
+    if (!link.hash) return;
+    const target = document.getElementById(link.hash.slice(1));
+    const heading = target?.querySelector<HTMLElement>('h1,h2,h3');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  });
+  wideScreen.addEventListener('change', () => {
+    const focused = document.activeElement;
+    if (wideScreen.matches && menu.contains(focused))
+      wideNav.querySelector('a')?.focus();
+    if (!wideScreen.matches && wideNav.contains(focused)) toggle.focus();
+    menu.open = false;
+  });
+  // filmstrip
+  const strip = document.querySelector<HTMLElement>('[data-strip]')!;
+  const step = (d: number) => {
+    const p = strip.querySelector<HTMLElement>('[data-panel]');
+    strip.scrollBy({
+      left: d * ((p?.offsetWidth ?? 600) + 16),
+      behavior: 'smooth',
+    });
+  };
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-dir]'))
+    b.addEventListener('click', () => step(Number(b.dataset['dir'])));
+  strip.addEventListener('keydown', (e) => {
+    if (e.target !== strip) return;
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      step(1);
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      step(-1);
+    }
+  });
+  // drainage toggle
+  for (const t of document.querySelectorAll<HTMLButtonElement>('[data-toggle]'))
+    t.addEventListener('click', () => {
+      const panel = t.closest<HTMLElement>('[data-panel]')!;
+      const on = panel.dataset['alt'] !== '1';
+      panel.dataset['alt'] = on ? '1' : '0';
+      t.setAttribute('aria-pressed', String(on));
+      t.textContent = on ? t.dataset['b']! : t.dataset['a']!;
+    });
+</script>

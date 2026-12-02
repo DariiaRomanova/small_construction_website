@@ -1,0 +1,21 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+coverage/
+.local-tools/
+.npm-cache/
+*.tsbuildinfo
+
+# Environment files; the example contains no credentials
+.env
+.env.*
+!.env.example
+
+# Local logs and editor/OS files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

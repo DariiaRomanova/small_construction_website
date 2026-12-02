@@ -1,0 +1,139 @@
+---
+// Two real photos of the same plot: before (left) and after (right) the clearing.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  beforeImg: ImageMetadata;
+  afterImg: ImageMetadata;
+  alt: string;
+  before: string;
+  after: string;
+  sliderLabel: string;
+  class?: string;
+}
+const {
+  beforeImg,
+  afterImg,
+  alt,
+  before,
+  after,
+  sliderLabel,
+  class: cls = '',
+} = Astro.props;
+const opts = {
+  widths: [480, 800, 1200],
+  sizes: '(min-width: 1000px) 50vw, 100vw',
+  format: 'webp' as const,
+  quality: 75,
+  loading: 'lazy' as const,
+};
+---
+
+<div class={`ba ${cls}`} data-ba role="img" aria-label={alt}>
+  <div class="ba__layer">
+    <Image src={beforeImg} alt="" {...opts} />
+  </div>
+  <div class="ba__layer ba__after">
+    <Image src={afterImg} alt="" {...opts} />
+  </div>
+  <span class="ba__tag ba__tag--l">{before}</span>
+  <span class="ba__tag ba__tag--r">{after}</span>
+  <span class="ba__handle" aria-hidden="true"></span>
+  <input
+    class="ba__range"
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label={sliderLabel}
+  />
+</div>
+<script>
+  for (const ba of document.querySelectorAll<HTMLElement>('[data-ba]')) {
+    const range = ba.querySelector<HTMLInputElement>('.ba__range')!;
+    const set = () => ba.style.setProperty('--pos', range.value + '%');
+    range.addEventListener('input', set);
+    set();
+  }
+</script>
+<style is:global>
+  .ba {
+    --pos: 50%;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #222;
+    touch-action: pan-y;
+  }
+  .ba__layer {
+    position: absolute;
+    inset: 0;
+  }
+  .ba__layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .ba__after {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .ba__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    margin-left: -1.5px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+    pointer-events: none;
+  }
+  .ba__handle::after {
+    content: '↔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-size: 18px;
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+  }
+  .ba__tag {
+    position: absolute;
+    bottom: 14px;
+    padding: 5px 10px;
+    background: rgb(0 0 0 / 0.62);
+    color: #fff;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .ba__tag--l {
+    left: 14px;
+  }
+  .ba__tag--r {
+    right: 14px;
+  }
+  .ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .ba:has(.ba__range:focus-visible) .ba__handle::after {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    background: #ffd24d;
+  }
+</style>

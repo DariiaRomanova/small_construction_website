@@ -1,0 +1,703 @@
+---
+import Base from '../../shared/Base.astro';
+import Img from '../../shared/Img.astro';
+import BeforeAfter from '../../shared/BeforeAfter.astro';
+import { href, locales, type Model } from '../../shared/model';
+import { samplePrices } from '../../data/services';
+import { copy } from './copy';
+import './plano.css';
+interface Props {
+  model: Model;
+}
+const { model: m } = Astro.props;
+const c = copy[m.lang];
+const { s, page } = m;
+const secs = [
+  ['servicios', page.header.links.servicios],
+  ['estimador', c.est.code],
+  ['zona', page.header.links['zona-de-trabajo']],
+  ['proceso', page.header.links['como-trabajamos']],
+  ...(m.reviews ? [['opiniones', page.header.links.opiniones]] : []),
+  ...(m.faq ? [['faq', m.faq.title]] : []),
+  ['contacto', s.contact.eyebrow],
+];
+const unitOf = (id: keyof typeof samplePrices) =>
+  s.services.priceUnits[samplePrices[id][2]];
+const est = {
+  lang: m.lang,
+  none: c.est.none,
+  msg: c.est.msg,
+  m: {
+    hello: c.est.hello,
+    work: c.est.work,
+    muni: c.est.muni,
+    size: c.est.size,
+    ph: c.est.ph,
+  },
+  services: m.services.map((x) => ({
+    id: x.id,
+    title: x.title,
+    min: samplePrices[x.id][0],
+    max: samplePrices[x.id][1],
+    unit: unitOf(x.id),
+  })),
+};
+const fence = m.byId.fences;
+---
+
+<Base model={m} themeColor="#f2f4ee" bodyClass="pl">
+  <div class="pl-top">
+    <div class="pl-top__row">
+      <span class="pl-mono">
+        <b>{m.company}</b>
+      </span>
+      <div
+        class="pl-lang pl-mono"
+        role="group"
+        aria-label={page.header.languageLabel}
+      >
+        {locales.map((l) => (
+          <a
+            href={href('plano', l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === m.lang ? 'true' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </div>
+    <nav aria-label={page.header.navigationLabel}>
+      <ul class="pl-mono">
+        {secs.map(([id, t], i) => (
+          <li>
+            <a href={`#${id}`} data-sec={id}>
+              §{String(i + 1).padStart(2, '0')} {t}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="pl-shell">
+    <aside class="pl-rail">
+      <p class="pl-rail__name">{m.company}</p>
+      <nav aria-label={page.header.navigationLabel}>
+        <p class="pl-mono" style="color:var(--mute);margin-bottom:6px">
+          {c.rail}
+        </p>
+        <ul class="pl-mono">
+          {secs.map(([id, t], i) => (
+            <li>
+              <a href={`#${id}`} data-sec={id}>
+                <b>§{String(i + 1).padStart(2, '0')}</b> {t}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="pl-btn" href="#contacto" data-wa data-wa-text="">
+        {s.whatsappDialog.floatingLabel} <span aria-hidden="true">→</span>
+      </a>
+      <div
+        class="pl-lang pl-mono"
+        role="group"
+        aria-label={page.header.languageLabel}
+      >
+        {locales.map((l) => (
+          <a
+            href={href('plano', l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === m.lang ? 'true' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </aside>
+
+    <main id="main" class="pl-main">
+      <header class="pl-hero">
+        <div class="pl-hero__copy">
+          <p class="pl-mono" style="color:var(--mute)">
+            {page.hero.eyebrow}
+          </p>
+          <h1>{page.hero.title}</h1>
+          <p class="pl-hero__desc">{page.hero.description}</p>
+          <div class="pl-hero__cta">
+            <a class="pl-btn" href="#contacto" data-wa data-wa-text="">
+              {page.hero.cta} <span aria-hidden="true">→</span>
+            </a>
+            <a class="pl-card__btn" href="#estimador">
+              <span>{c.est.title.split(' y ')[0] ?? c.est.code}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <dl class="pl-title-block">
+            <div>
+              <dt class="pl-mono">{c.sheet}</dt>
+              <dd>01 / {String(secs.length).padStart(2, '0')}</dd>
+            </div>
+            <div>
+              <dt class="pl-mono">{c.project}</dt>
+              <dd>{m.area}</dd>
+            </div>
+            <div>
+              <dt class="pl-mono">{c.scale}</dt>
+              <dd>1 : 50</dd>
+            </div>
+            <div>
+              <dt class="pl-mono">{c.where}</dt>
+              <dd>39.47°N 0.38°W</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="pl-hero__fig">
+          <div class="pl-draw">
+            <Img
+              src={fence.image}
+              alt={page.hero.imageAlt}
+              eager
+              sizes="(min-width: 1100px) 55vw, 100vw"
+              widths={[640, 960, 1400, 1800]}
+            />
+            <svg
+              viewBox="0 0 100 66.67"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <g
+                stroke="#0f2a44"
+                stroke-width="2"
+                vector-effect="non-scaling-stroke"
+                fill="none"
+              >
+                <path
+                  d="M8 9.3 H63 M8 6.5 V12 M63 6.5 V12 M8 12 V20.5 M63 12 V20.5"
+                  stroke-dasharray="0"
+                  vector-effect="non-scaling-stroke"
+                />
+              </g>
+              <g
+                stroke="#fff"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+                fill="none"
+                opacity=".9"
+              >
+                <path
+                  d="M8 9.3 H63 M8 6.5 V12 M63 6.5 V12 M8 12 V20.5 M63 12 V20.5"
+                  vector-effect="non-scaling-stroke"
+                />
+              </g>
+            </svg>
+            <div class="pl-dim">
+              <span class="pl-mono">{c.dim}</span>
+            </div>
+            <div class="pl-mk" style="left:63%;top:50%">
+              <b>1</b>
+              <span class="pl-mono">{c.callouts[0]}</span>
+            </div>
+            <div class="pl-mk" style="left:30%;top:44%">
+              <b>2</b>
+              <span class="pl-mono">{c.callouts[1]}</span>
+            </div>
+            <div class="pl-mk" style="left:34%;top:86%">
+              <b>3</b>
+              <span class="pl-mono">{c.callouts[2]}</span>
+            </div>
+          </div>
+          <ul class="pl-legend pl-mono">
+            {c.callouts.map((t, i) => (
+              <li>
+                <b>{i + 1}</b>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      <section class="pl-sec" id="servicios">
+        <div class="pl-head">
+          <span class="pl-mono">§01 · {c.specs}</span>
+          <h2>{s.services.title}</h2>
+          <p>{s.services.intro}</p>
+        </div>
+        <div class="pl-grid">
+          {m.services.map((x) => {
+            return (
+              <article class={`pl-card ${x.primary ? 'pl-card--main' : ''}`}>
+                <div class="pl-card__bar pl-mono">
+                  <span>SRV-{x.no}</span>
+                  <span>{x.primary ? c.main : unitOf(x.id)}</span>
+                </div>
+                <div>
+                  {x.id === 'drainage' && (
+                    <div class="pl-sw pl-mono">
+                      <label>
+                        <input type="radio" name="dr" value="a" checked />
+                        {s.services.media.result}
+                      </label>
+                      <label>
+                        <input type="radio" name="dr" value="b" />
+                        {s.services.media.installation}
+                      </label>
+                    </div>
+                  )}
+                  <div
+                    class="pl-card__img"
+                    style={x.id === 'drainage' ? 'aspect-ratio:3/2' : undefined}
+                  >
+                    {x.id === 'drainage' ? (
+                      <>
+                        <div class="pl-swimg pl-swimg--a">
+                          <Img
+                            src={x.image}
+                            alt={x.imageAlt}
+                            sizes="(min-width: 1100px) 30vw, 100vw"
+                            widths={[480, 800, 1200]}
+                          />
+                        </div>
+                        <div class="pl-swimg pl-swimg--b">
+                          <Img
+                            src={m.drainageInstallationImage}
+                            alt={s.services.media.drainageInstallationAlt}
+                            sizes="(min-width: 1100px) 30vw, 100vw"
+                            widths={[480, 800, 1200]}
+                          />
+                        </div>
+                      </>
+                    ) : x.id === 'clearing' ? (
+                      <BeforeAfter
+                        beforeImg={m.clearing.before}
+                        afterImg={m.clearing.after}
+                        alt={x.imageAlt}
+                        before={s.services.media.before}
+                        after={s.services.media.after}
+                        sliderLabel={`${s.services.media.before} / ${s.services.media.after}`}
+                      />
+                    ) : (
+                      <Img
+                        src={x.image}
+                        alt={x.imageAlt}
+                        sizes={
+                          x.primary
+                            ? '(min-width: 1100px) 36vw, 100vw'
+                            : '(min-width: 1100px) 24vw, (min-width: 721px) 45vw, 100vw'
+                        }
+                        widths={[480, 800, 1200]}
+                      />
+                    )}
+                  </div>
+                </div>
+                <div class="pl-card__body">
+                  <h3>{x.title}</h3>
+                  <p>{x.description}</p>
+                  <dl class="pl-spec">
+                    <dt>{c.unit}</dt>
+                    <dd>{unitOf(x.id)}</dd>
+                    <dt>{c.range}</dt>
+                    <dd>{x.price}</dd>
+                    <dt>{c.send}</dt>
+                    <dd style="font-family:var(--sans)">{x.estimate}</dd>
+                  </dl>
+                  <button type="button" class="pl-card__btn" data-pick={x.id}>
+                    <span>{c.estimate}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        {m.sitePreview && (
+          <p
+            class="pl-mono"
+            style="margin-top:14px;color:var(--mute);text-transform:none"
+          >
+            {s.services.priceNote}
+          </p>
+        )}
+      </section>
+
+      <section class="pl-sec" id="estimador" style="background:var(--paper-2)">
+        <div class="pl-head">
+          <span class="pl-mono">§02 · {c.est.code}</span>
+          <h2>{c.est.title}</h2>
+          <p>{c.est.intro}</p>
+        </div>
+        <div class="pl-est" data-est={JSON.stringify(est)}>
+          <div class="pl-est__in">
+            <fieldset class="pl-fs">
+              <legend class="pl-mono">1 · {c.est.s1}</legend>
+              <div class="pl-chips">
+                {m.services.map((x, i) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="svc"
+                      value={x.id}
+                      checked={i === 0}
+                    />
+                    <span>{x.title}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div>
+              <label
+                class="pl-mono"
+                for="pl-qty"
+                style="color:var(--mute);display:block;margin-bottom:10px"
+              >
+                2 · {c.est.s2}
+              </label>
+              <div class="pl-field">
+                <input
+                  id="pl-qty"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  placeholder="0"
+                />
+                <em class="pl-mono" data-unit>
+                  {unitOf('fences')}
+                </em>
+              </div>
+            </div>
+            <div>
+              <label
+                class="pl-mono"
+                for="pl-muni"
+                style="color:var(--mute);display:block;margin-bottom:10px"
+              >
+                3 · {c.est.s3}
+              </label>
+              <div class="pl-field">
+                <input
+                  id="pl-muni"
+                  type="text"
+                  autocomplete="address-level2"
+                  placeholder={c.est.pl}
+                />
+              </div>
+            </div>
+            <label class="pl-check">
+              <input type="checkbox" id="pl-photos" /> {c.est.photos}
+            </label>
+          </div>
+          <div class="pl-est__out" aria-live="polite">
+            <div>
+              <p class="pl-mono" style="opacity:.7">
+                {c.est.out}
+              </p>
+              <p class="pl-out__num" data-out>
+                {c.est.none}
+              </p>
+              <p class="pl-out__note">
+                {m.sitePreview
+                  ? s.services.priceNote
+                  : s.services.priceOnRequest}
+              </p>
+            </div>
+            <div>
+              <p class="pl-mono" style="opacity:.7;margin-bottom:8px">
+                {c.est.msg}
+              </p>
+              <pre class="pl-pre" id="pl-msg">{c.est.hello}</pre>
+            </div>
+            <a class="pl-btn" href="#contacto" data-wa data-wa-source="#pl-msg">
+              {c.est.go} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pl-sec" id="zona">
+        <div class="pl-head">
+          <span class="pl-mono">§03 · {s.area.eyebrow}</span>
+          <h2>{s.area.title}</h2>
+        </div>
+        <div class="pl-area">
+          <svg
+            viewBox="0 0 600 420"
+            role="img"
+            aria-label={`${c.area}: ${m.area}`}
+          >
+            <defs>
+              <pattern
+                id="hatch"
+                width="10"
+                height="10"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(45)"
+              >
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="10"
+                  stroke="#0f2a44"
+                  stroke-opacity=".25"
+                  stroke-width="1.5"
+                />
+              </pattern>
+            </defs>
+            <g fill="none" stroke="#0f2a44" stroke-opacity=".18">
+              <path d="M0 70 H600 M0 140 H600 M0 210 H600 M0 280 H600 M0 350 H600 M100 0 V420 M200 0 V420 M300 0 V420 M400 0 V420 M500 0 V420" />
+            </g>
+            <path
+              d="M110 90 L430 70 L500 250 L360 340 L130 300 Z"
+              fill="url(#hatch)"
+              stroke="#0f2a44"
+              stroke-width="2"
+            />
+            <path
+              d="M110 90 L430 70 L500 250 L360 340 L130 300 Z"
+              fill="none"
+              stroke="#ff5a1f"
+              stroke-width="5"
+              stroke-dasharray="14 8"
+            />
+            <g stroke="#0f2a44" stroke-width="1.5" fill="#0f2a44">
+              <path d="M110 60 H430 M110 52 V68 M430 52 V68" fill="none" />
+              <path d="M530 100 V250 M522 100 H538 M522 250 H538" fill="none" />
+            </g>
+            <text
+              x="270"
+              y="50"
+              text-anchor="middle"
+              class="pl-mono"
+              font-size="14"
+              fill="#0f2a44"
+            >
+              L
+            </text>
+            <text
+              x="550"
+              y="180"
+              font-size="14"
+              fill="#0f2a44"
+              font-family="IBM Plex Mono, monospace"
+            >
+              h
+            </text>
+            <text
+              x="300"
+              y="215"
+              text-anchor="middle"
+              font-family="IBM Plex Sans, sans-serif"
+              font-weight="600"
+              font-size="42"
+              fill="#0f2a44"
+            >
+              {m.area}
+            </text>
+            <g transform="translate(60 360)">
+              <circle r="22" fill="#f2f4ee" stroke="#0f2a44" stroke-width="2" />
+              <path d="M0 -16 L7 8 L0 3 L-7 8 Z" fill="#0f2a44" />
+              <text
+                y="-28"
+                text-anchor="middle"
+                font-size="13"
+                font-family="IBM Plex Mono, monospace"
+                fill="#0f2a44"
+              >
+                {c.north}
+              </text>
+            </g>
+            <g transform="translate(400 380)" stroke="#0f2a44" stroke-width="2">
+              <path d="M0 0 H150 M0 -6 V6 M75 -4 V4 M150 -6 V6" />
+              <text
+                x="75"
+                y="-12"
+                text-anchor="middle"
+                font-size="12"
+                stroke="none"
+                fill="#0f2a44"
+                font-family="IBM Plex Mono, monospace"
+              >
+                1 : 50
+              </text>
+            </g>
+          </svg>
+          <div class="pl-area__txt">
+            <p class="pl-mono" style="color:var(--mute)">
+              {c.area} · 39.47°N 0.38°W
+            </p>
+            <h3>{s.area.title}</h3>
+            <p>{s.area.description}</p>
+            <a class="pl-btn" href="#contacto" data-wa data-wa-text="">
+              {s.area.cta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pl-sec" id="proceso" style="background:var(--paper-2)">
+        <div class="pl-head">
+          <span class="pl-mono">§04 · {c.flow}</span>
+          <h2>{s.process.title}</h2>
+        </div>
+        <ol class="pl-flow">
+          {s.process.steps.map((st, i) => (
+            <li>
+              <span class="pl-flow__n">{i + 1}</span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="pl-flow__foot">
+          <span class="pl-mono">{s.process.hint}</span>
+          <a class="pl-card__btn" href="#contacto" data-wa data-wa-text="">
+            <span>{s.process.cta}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      {m.reviews && (
+        <section class="pl-sec" id="opiniones">
+          <div class="pl-head">
+            <span class="pl-mono">§05 · {c.log}</span>
+            <h2>{m.reviews.title}</h2>
+          </div>
+          <div class="pl-table">
+            {m.reviews.items.map((r, i) => (
+              <div class="pl-row pl-row--rev">
+                <b>
+                  {c.ref} R-{String(i + 1).padStart(2, '0')}
+                </b>
+                <p>{r.text}</p>
+                <small>
+                  {r.author} · {m.byId[r.service].title}
+                </small>
+              </div>
+            ))}
+          </div>
+          <span class="pl-stamp pl-mono">{m.reviews.demoLabel}</span>
+          <p
+            class="pl-mono"
+            style="margin-top:10px;color:var(--mute);text-transform:none"
+          >
+            {m.reviews.disclaimer}
+          </p>
+        </section>
+      )}
+
+      {m.faq && (
+        <section class="pl-sec" id="faq" style="background:var(--paper-2)">
+          <div class="pl-head">
+            <span class="pl-mono">§06 · {c.qa}</span>
+            <h2>{m.faq.title}</h2>
+          </div>
+          <div class="pl-table">
+            {m.faq.items.map((f, i) => (
+              <div class="pl-row">
+                <b>
+                  {c.q}-{String(i + 1).padStart(2, '0')}
+                </b>
+                <h3>{f.question}</h3>
+                <p>{f.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="pl-contact" id="contacto">
+        <span class="pl-mono">§07 · {s.contact.eyebrow}</span>
+        <h2 id="contact-title">{s.contact.title}</h2>
+        <p>{s.contact.text}</p>
+        <a class="pl-btn" href="#contacto" data-wa data-wa-text="">
+          {page.hero.cta} <span aria-hidden="true">→</span>
+        </a>
+      </section>
+      <footer class="pl-foot pl-mono">
+        <span>{m.company}</span>
+        <span>{c.preview}</span>
+      </footer>
+    </main>
+  </div>
+</Base>
+
+<script>
+  // Active section in the rail / tab bar.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-sec]')];
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          for (const a of links)
+            a.setAttribute(
+              'aria-current',
+              String(a.dataset['sec'] === e.target.id),
+            );
+        }
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  for (const a of links) {
+    const t = document.getElementById(a.dataset['sec']!);
+    if (t) io.observe(t);
+  }
+
+  // Estimator.
+  const root = document.querySelector<HTMLElement>('[data-est]');
+  if (root) {
+    const cfg = JSON.parse(root.dataset['est']!);
+    const qty = document.getElementById('pl-qty') as HTMLInputElement;
+    const muni = document.getElementById('pl-muni') as HTMLInputElement;
+    const photos = document.getElementById('pl-photos') as HTMLInputElement;
+    const out = root.querySelector<HTMLElement>('[data-out]')!;
+    const unitEl = root.querySelector<HTMLElement>('[data-unit]')!;
+    const msg = document.getElementById('pl-msg')!;
+    const nf = new Intl.NumberFormat(cfg.lang, { maximumFractionDigits: 0 });
+    const current = () =>
+      cfg.services.find(
+        (x: { id: string }) =>
+          x.id ===
+          root.querySelector<HTMLInputElement>('input[name=svc]:checked')
+            ?.value,
+      );
+    const update = () => {
+      const svc = current();
+      if (!svc) return;
+      unitEl.textContent = svc.unit;
+      const q = parseFloat(qty.value.replace(',', '.'));
+      if (q > 0) {
+        const a = nf.format(q * svc.min),
+          b = nf.format(q * svc.max);
+        out.textContent = cfg.lang === 'en' ? `€${a} – €${b}` : `${a} – ${b} €`;
+      } else out.textContent = cfg.none;
+      const lines = [cfg.m.hello, `${cfg.m.work}: ${svc.title}`];
+      if (muni.value.trim()) lines.push(`${cfg.m.muni}: ${muni.value.trim()}`);
+      if (q > 0) lines.push(`${cfg.m.size}: ${qty.value} ${svc.unit}`);
+      if (photos.checked) lines.push(cfg.m.ph);
+      msg.textContent = lines.join('\n');
+    };
+    root.addEventListener('input', update);
+    root.addEventListener('change', update);
+    update();
+    for (const b of document.querySelectorAll<HTMLElement>('[data-pick]'))
+      b.addEventListener('click', () => {
+        const r = root.querySelector<HTMLInputElement>(
+          `input[name=svc][value=${b.dataset['pick']}]`,
+        );
+        if (r) {
+          r.checked = true;
+          update();
+        }
+        document
+          .getElementById('estimador')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => qty.focus({ preventScroll: true }), 400);
+      });
+  }
+</script>

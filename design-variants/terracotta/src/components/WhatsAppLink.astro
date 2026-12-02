@@ -1,0 +1,46 @@
+---
+import Button from './Button.astro';
+import { getWhatsAppUrl } from '../data/whatsapp';
+import type { ContactActionContent } from '../data/types';
+
+interface Props {
+  number: string | null;
+  content: ContactActionContent;
+  descriptionId: string;
+  hero?: boolean;
+  variant?: 'primary' | 'secondary';
+}
+
+const {
+  number,
+  content,
+  descriptionId,
+  hero = false,
+  variant = 'primary',
+} = Astro.props;
+const href = getWhatsAppUrl(number);
+---
+
+<div class="whatsapp" data-whatsapp-trigger>
+  <Button
+    href={href}
+    disabled={!href}
+    {...(href ? { describedBy: descriptionId } : {})}
+    hero={hero}
+    variant={variant}
+  >
+    {content.cta}
+  </Button>
+  {href && (
+    <p id={descriptionId} class="sr-only">
+      {content.externalLinkHint}
+    </p>
+  )}
+</div>
+
+<style>
+  .whatsapp {
+    min-width: 0;
+    max-width: 100%;
+  }
+</style>

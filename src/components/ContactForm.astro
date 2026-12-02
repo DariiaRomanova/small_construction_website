@@ -1,0 +1,277 @@
+---
+import Button from './Button.astro';
+import { safeFormEndpoint } from '../data/form';
+import { serviceIds } from '../data/services';
+import type { Locale, SectionsContent } from '../data/types';
+interface Props {
+  lang: Locale;
+  content: SectionsContent['form'];
+  services: SectionsContent['services']['items'];
+  endpoint: string;
+  notice: string;
+  privacyUrl: string;
+  privacyLabel: string;
+}
+const { lang, content, services, endpoint, notice, privacyUrl, privacyLabel } =
+  Astro.props;
+if (!safeFormEndpoint(endpoint) || !notice.trim())
+  throw new Error(
+    'Contact form requires an HTTPS endpoint and approved notice.',
+  );
+---
+
+<div class="contact-form">
+  <h3 id="form-title">{content.title}</h3>
+  <form
+    action={endpoint}
+    method="post"
+    aria-labelledby="form-title"
+    data-contact-form
+    data-sending={content.sending}
+    data-success={content.success}
+    data-failure={content.error}
+  >
+    <input type="hidden" name="locale" value={lang} />
+    <input type="hidden" name="source" value="website-form" />
+    <input type="hidden" name="request_id" value="" />
+    <div class="form-field">
+      <label for="municipality">{content.municipality}</label>
+      <input
+        id="municipality"
+        name="municipality"
+        autocomplete="address-level2"
+        required
+        maxlength="120"
+        aria-describedby="municipality-error"
+      />
+      <p
+        id="municipality-error"
+        class="field-error"
+        data-error="municipality"
+        hidden
+      >
+        {content.errors.municipality}
+      </p>
+    </div>
+    <fieldset
+      aria-describedby="services-hint services-error"
+      data-service-fields
+    >
+      <legend>{content.services}</legend>
+      <p id="services-hint" class="form-hint">
+        {content.servicesHint}
+      </p>
+      <div class="service-options">
+        {[...serviceIds, 'other' as const].map((id) => (
+          <label class="checkbox">
+            <input type="checkbox" name="services" value={id} />{' '}
+            <span>{id === 'other' ? content.other : services[id].title}</span>
+          </label>
+        ))}
+      </div>
+      <p id="services-error" class="field-error" data-error="services" hidden>
+        {content.errors.services}
+      </p>
+    </fieldset>
+    <div class="form-field">
+      <label for="description">{content.description}</label>
+      <textarea
+        id="description"
+        name="description"
+        required
+        maxlength="3000"
+        rows="5"
+        aria-describedby="description-error"
+      ></textarea>
+      <p
+        id="description-error"
+        class="field-error"
+        data-error="description"
+        hidden
+      >
+        {content.errors.description}
+      </p>
+    </div>
+    <div class="form-field">
+      <label for="contact">{content.contact}</label>
+      <input
+        id="contact"
+        name="contact"
+        required
+        maxlength="254"
+        aria-describedby="contact-error"
+      />
+      <p id="contact-error" class="field-error" data-error="contact" hidden>
+        {content.errors.contact}
+      </p>
+    </div>
+    <div class="form-field">
+      <label for="contact-name">{content.name}</label>
+      <input
+        id="contact-name"
+        name="name"
+        autocomplete="name"
+        maxlength="100"
+      />
+    </div>
+    <p class="form-notice">
+      {notice} <a href={privacyUrl}>{privacyLabel}</a>
+    </p>
+    <Button type="submit" variant="secondary">
+      {content.submit}
+    </Button>
+    <p
+      class="form-result"
+      data-form-result
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+  </form>
+  <dialog
+    aria-labelledby="dirty-title"
+    aria-describedby="dirty-text"
+    data-dirty-dialog
+  >
+    <h3 id="dirty-title">{content.dirtyTitle}</h3>
+    <p id="dirty-text">{content.dirtyText}</p>
+    <div class="dialog-actions">
+      <button type="button" data-stay autofocus>
+        {content.stay}
+      </button>
+      <button type="button" data-leave>
+        {content.leave}
+      </button>
+    </div>
+  </dialog>
+</div>
+<script>
+  import '../scripts/contact-form';
+</script>
+<style>
+  .contact-form {
+    min-width: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  form {
+    display: grid;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .form-field {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  label,
+  legend,
+  .form-hint,
+  .form-notice,
+  .field-error,
+  .form-result {
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+  }
+  label,
+  legend {
+    display: block;
+  }
+  input:not([type='hidden'], [type='checkbox']),
+  textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding: var(--space-3);
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-input);
+    background: var(--color-canvas);
+    color: var(--color-text);
+  }
+  textarea {
+    resize: vertical;
+  }
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .service-options {
+    margin-top: var(--space-2);
+  }
+  .checkbox {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch-target);
+    cursor: pointer;
+  }
+  .checkbox input {
+    flex: 0 0 auto;
+    width: var(--space-5);
+    height: var(--space-5);
+    margin: 0;
+    accent-color: var(--color-action);
+  }
+  .checkbox span {
+    overflow-wrap: anywhere;
+  }
+  .contact-form .form-hint,
+  .contact-form .form-notice {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-secondary);
+  }
+  .contact-form .field-error {
+    margin: 0;
+    color: var(--color-error);
+  }
+  [aria-invalid='true']:not(fieldset) {
+    border-color: var(--color-error);
+  }
+  .contact-form .form-result {
+    margin: 0;
+  }
+  .form-result:empty {
+    display: none;
+  }
+  .form-result[data-state='error'] {
+    color: var(--color-error);
+  }
+  .form-result[data-state='success'] {
+    color: var(--color-success);
+  }
+  dialog {
+    width: min(100% - 2 * var(--container-gutter), 640px);
+    padding: var(--space-6);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--color-dark) 50%, transparent);
+  }
+  .dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .dialog-actions button {
+    min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-action);
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+    color: var(--color-action);
+    cursor: pointer;
+  }
+  .dialog-actions button:hover {
+    background: var(--color-section);
+  }
+</style>

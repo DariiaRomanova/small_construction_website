@@ -1,0 +1,364 @@
+---
+import { getImage } from 'astro:assets';
+import Container from './Container.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import type { HeroContent, HeroImage } from '../data/types';
+
+interface Props {
+  content: HeroContent;
+  image?: HeroImage | null;
+  showPlaceholder?: boolean;
+  whatsappNumber: string | null;
+}
+
+const {
+  content,
+  image = null,
+  showPlaceholder = false,
+  whatsappNumber,
+} = Astro.props;
+const hasMedia = Boolean(image || showPlaceholder);
+const titleParts = [...new Intl.Segmenter().segment(content.title)];
+
+if (image && !content.imageAlt.trim()) {
+  throw new Error('An approved Hero photograph requires a localized alt text.');
+}
+
+const variants = (options: Parameters<typeof getImage>[0]) =>
+  Promise.all([
+    getImage({ ...options, format: 'avif' }),
+    getImage({ ...options, format: 'webp' }),
+    getImage({ ...options, format: 'jpg' }),
+  ]);
+
+const mobileSource = image?.mobileSrc ?? image?.src;
+// Do not invent detail by generating variants larger than the usable crop.
+const mobileMaxWidth = mobileSource
+  ? Math.floor(Math.min(mobileSource.width, (mobileSource.height * 375) / 235))
+  : 0;
+const imageSets =
+  image && mobileSource
+    ? await Promise.all([
+        variants({
+          src: mobileSource,
+          width: 375,
+          height: 235,
+          widths: [
+            ...new Set([
+              320,
+              375,
+              390,
+              640,
+              750,
+              780,
+              1024,
+              1170,
+              1534,
+              mobileMaxWidth,
+            ]),
+          ].filter((width) => width > 0 && width <= mobileMaxWidth),
+          fit: 'cover',
+          position: image.mobilePosition,
+        }),
+        variants({
+          src: image.src,
+          widths: [
+            ...new Set([768, 1200, 1440, 1920, 2880, image.src.width]),
+          ].filter((width) => width <= image.src.width),
+        }),
+      ])
+    : null;
+const fallback = imageSets?.[1][2];
+// Tablet media has a fixed height: its cover-scaled source can exceed 100vw.
+const wideSizes = image
+  ? `(max-width: 1199px) max(100vw, ${Math.ceil((440 * image.src.width) / image.src.height)}px), 100vw`
+  : '100vw';
+---
+
+<section
+  id="inicio"
+  aria-labelledby="hero-title"
+  data-entrance="hero"
+  class:list={[
+    'hero',
+    { 'hero--media': hasMedia, 'hero--placeholder': !image && showPlaceholder },
+  ]}
+  style={
+    image
+      ? {
+          '--hero-position-desktop': image.desktopPosition,
+          '--hero-position-mobile': image.mobilePosition,
+        }
+      : undefined
+  }
+>
+  {hasMedia && (
+    <div class="hero__media">
+      {image && imageSets && fallback ? (
+        <figure class="hero__figure">
+          <picture>
+            {imageSets[0].map((variant) => (
+              <source
+                media="(max-width: 767px)"
+                type={`image/${variant.options.format === 'jpg' ? 'jpeg' : variant.options.format}`}
+                srcset={variant.srcSet.attribute}
+                sizes="100vw"
+                width="375"
+                height="235"
+              />
+            ))}
+            {imageSets[1].slice(0, 2).map((variant) => (
+              <source
+                type={`image/${variant.options.format}`}
+                srcset={variant.srcSet.attribute}
+                sizes={wideSizes}
+              />
+            ))}
+            <img
+              src={fallback.src}
+              srcset={fallback.srcSet.attribute}
+              sizes={wideSizes}
+              width={image.src.width}
+              height={image.src.height}
+              alt={content.imageAlt}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+      ) : (
+        <div
+          class="hero__placeholder"
+          role="img"
+          aria-label={content.imagePlaceholder}
+        >
+          <p aria-hidden="true">{content.imagePlaceholder}</p>
+        </div>
+      )}
+    </div>
+  )}
+  <Container class="hero__container">
+    <div class="hero__copy">
+      <p class="eyebrow" data-entrance="hero-eyebrow">
+        {content.eyebrow}
+      </p>
+      <h1 id="hero-title" aria-label={content.title}>
+        <span aria-hidden="true">
+          {titleParts.map(({ segment }, index) =>
+            segment.trim() ? (
+              <span
+                data-entrance-letter
+                style={{ '--entrance-letter-index': index }}
+              >
+                {segment}
+              </span>
+            ) : (
+              segment
+            ),
+          )}
+        </span>
+      </h1>
+      <p class="hero__description" data-entrance="hero-description">
+        {content.description}
+      </p>
+    </div>
+    <div class="hero__action whatsapp-action" data-entrance="hero-action">
+      <WhatsAppLink
+        number={whatsappNumber}
+        content={content}
+        descriptionId="hero-contact-hint"
+        hero
+      />
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--color-canvas);
+  }
+
+  .hero__media {
+    position: relative;
+    display: grid;
+    aspect-ratio: 375 / 235;
+    background: var(--color-dark);
+    color: var(--color-text-inverse);
+  }
+
+  .hero__media :global(picture),
+  .hero__media :global(img),
+  .hero__figure,
+  .hero__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__media :global(img) {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: var(--hero-position-mobile, center);
+  }
+
+  .hero__figure {
+    margin: 0;
+  }
+
+  .hero__placeholder {
+    display: flex;
+    height: auto;
+    min-height: calc(100vw * 235 / 375);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-6) var(--container-gutter);
+    background: var(--color-section);
+    color: var(--color-text-secondary);
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+    text-align: center;
+  }
+
+  .hero__placeholder p {
+    position: relative;
+    z-index: 1;
+    max-width: 32ch;
+    margin: 0;
+  }
+
+  .hero--placeholder .hero__media {
+    aspect-ratio: auto;
+  }
+
+  .hero__copy {
+    max-width: var(--hero-copy-max);
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: var(--font-hero-size);
+    font-weight: var(--font-bold);
+    line-height: var(--font-hero-leading);
+    letter-spacing: var(--font-hero-tracking);
+  }
+
+  .hero__description {
+    max-width: 64ch;
+    margin: var(--space-4) 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-hero-description-size);
+    line-height: var(--font-hero-description-leading);
+  }
+
+  .hero :global(.hero__container) {
+    display: grid;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--section-padding);
+  }
+
+  @media (min-width: 768px) {
+    .hero :global(.hero__container) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .hero__action {
+      align-self: end;
+      max-width: 37vw;
+    }
+
+    .hero__media {
+      height: var(--hero-tablet-height);
+      aspect-ratio: auto;
+    }
+
+    .hero__placeholder {
+      min-height: 0;
+    }
+
+    .hero--media {
+      display: grid;
+      min-height: var(--hero-tablet-height);
+      background: var(--color-dark);
+      color: var(--color-text-inverse);
+    }
+
+    .hero--media .hero__media {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+    }
+
+    .hero--media .hero__media::after {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        color-mix(
+            in srgb,
+            var(--color-hero-scrim) var(--hero-scrim-opacity),
+            transparent
+          )
+          0%,
+        color-mix(
+            in srgb,
+            var(--color-hero-scrim) var(--hero-scrim-opacity),
+            transparent
+          )
+          var(--hero-scrim-edge),
+        transparent 100%
+      );
+      content: '';
+    }
+
+    .hero--media :global(.hero__container) {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero--media .hero__description {
+      color: inherit;
+    }
+    .hero--media .eyebrow {
+      color: var(--color-text-inverse);
+    }
+
+    .hero--media .hero__media :global(img) {
+      object-position: var(--hero-position-desktop, center);
+    }
+
+    .hero--media .hero__placeholder {
+      justify-content: flex-end;
+      padding-inline: max(
+        var(--container-gutter),
+        (100vw - var(--container-max)) / 2
+      );
+      text-align: left;
+    }
+
+    .hero--media .hero__placeholder p {
+      max-width: 24ch;
+    }
+
+    .hero--media :global(.button:focus-visible) {
+      outline: 2px solid var(--color-text-inverse);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-hero-scrim);
+    }
+
+    .hero--media :global(.button--hero) {
+      border-color: var(--color-hero-cta-border);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero--media {
+      min-height: var(--hero-desktop-height);
+    }
+  }
+</style>

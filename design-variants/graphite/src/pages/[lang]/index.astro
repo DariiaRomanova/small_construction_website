@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HeroSection from '../../components/HeroSection.astro';
+import ServicesSection from '../../components/ServicesSection.astro';
+import ServiceAreaSection from '../../components/ServiceAreaSection.astro';
+import WorkProcessSection from '../../components/WorkProcessSection.astro';
+import ProjectsGallerySection from '../../components/ProjectsGallerySection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import WhatsAppDialog from '../../components/WhatsAppDialog.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import { content, locales } from '../../data/locales';
+import {
+  site,
+  sitePreview,
+  serviceArea,
+  about,
+  aboutReady,
+  faqReady,
+  privacyReady,
+  formEndpoint,
+  reviewsReady,
+} from '../../data/site';
+import { publishedProjects } from '../../data/projects';
+import {
+  serviceImages,
+  drainageInstallationImage,
+} from '../../data/service-images';
+import { contactForm } from '../../data/form';
+import type { Locale } from '../../data/types';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang }, props: { lang } }));
+}
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const page = content[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={page.title}
+  description={page.description}
+  entrance
+>
+  <HeroSection
+    content={page.hero}
+    image={site.heroImage}
+    showPlaceholder={site.showHeroPlaceholder}
+    whatsappNumber={site.whatsappNumber}
+  />
+  <ServicesSection
+    content={page.sections.services}
+    images={serviceImages}
+    drainageInstallationImage={drainageInstallationImage}
+    lang={lang}
+    samplePrices={sitePreview}
+  />
+  <ServiceAreaSection
+    content={page.sections.area}
+    area={serviceArea[lang]}
+    about={aboutReady ? about[lang] : []}
+    image={serviceImages.paths}
+    imageAlt={page.sections.services.items.paths.imageAlt}
+  />
+  <WorkProcessSection content={page.sections.process} />
+  <ProjectsGallerySection
+    projects={publishedProjects}
+    lang={lang}
+    content={page.sections.gallery}
+    contact={page.hero}
+    whatsappNumber={site.whatsappNumber}
+  />
+  {reviewsReady && (
+    <ReviewsSection
+      content={page.sections.reviews}
+      services={page.sections.services.items}
+      demo
+    />
+  )}
+  {faqReady && <FaqSection content={page.sections.faq} />}
+  <ContactSection
+    lang={lang}
+    content={page.sections}
+    contact={page.hero}
+    whatsappNumber={site.whatsappNumber}
+    formEndpoint={formEndpoint}
+    formNotice={contactForm.notice[lang]}
+    privacyReady={privacyReady}
+    image={serviceImages.fences}
+    imageAlt={page.sections.services.items.fences.imageAlt}
+  />
+  <WhatsAppDialog
+    number={site.whatsappNumber}
+    content={page.sections.whatsappDialog}
+  />
+  <FloatingWhatsApp
+    slot="floating-action"
+    label={page.sections.whatsappDialog.floatingLabel}
+    number={site.whatsappNumber}
+  />
+</BaseLayout>
+
+<script>
+  import '../../scripts/entrance';
+</script>

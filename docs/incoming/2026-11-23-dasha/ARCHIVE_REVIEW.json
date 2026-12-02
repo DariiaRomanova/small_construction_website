@@ -1,0 +1,127 @@
+{
+  "date": "2026-11-23",
+  "scope": ["almanaque", "plano", "horizonte", "azulejo"],
+  "archive": "SmallConstructionWebsite-handoff-Dasha-2026-11-23.zip",
+  "bytes": 356383644,
+  "sha256": "cb7cf175f867294f9565a634e67e9c85b63de6d9e21ddd28787e49c5f0a5669f",
+  "zipEntries": 1856,
+  "uncompressedBytes": 372606864,
+  "baselineFileComparison": {
+    "changed": 2,
+    "new": 215,
+    "same": 1454
+  },
+  "modifiedBaselineFiles": ["START_HERE.md", "start-preview.mjs"],
+  "removedBaselineFiles": [],
+  "workspaceChangedFiles": [],
+  "matchingWorkspaceFiles": 566,
+  "newConceptProjectFiles": 59,
+  "newConceptBuildFiles": 151,
+  "archiveManifest": {
+    "listed": 1670,
+    "missing": 0,
+    "hashMismatches": 0,
+    "unlistedExcludingManifest": 0
+  },
+  "staticPageChecks": [
+    {
+      "concept": "almanaque",
+      "locale": "es",
+      "htmlLang": "es",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "almanaque",
+      "locale": "ru",
+      "htmlLang": "ru",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "almanaque",
+      "locale": "en",
+      "htmlLang": "en",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "plano",
+      "locale": "es",
+      "htmlLang": "es",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "plano",
+      "locale": "ru",
+      "htmlLang": "ru",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "plano",
+      "locale": "en",
+      "htmlLang": "en",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "horizonte",
+      "locale": "es",
+      "htmlLang": "es",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "horizonte",
+      "locale": "ru",
+      "htmlLang": "ru",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "horizonte",
+      "locale": "en",
+      "htmlLang": "en",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "azulejo",
+      "locale": "es",
+      "htmlLang": "es",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "azulejo",
+      "locale": "ru",
+      "htmlLang": "ru",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    },
+    {
+      "concept": "azulejo",
+      "locale": "en",
+      "htmlLang": "en",
+      "noindex": true,
+      "languageLinks": true,
+      "imageReferencesExist": true
+    }
+  ],
+  "executedArchiveCode": false,
+  "browserValidationPerformed": false,
+  "originalFileCount": 1671
+}

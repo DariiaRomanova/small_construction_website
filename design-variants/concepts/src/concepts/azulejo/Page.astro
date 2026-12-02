@@ -1,0 +1,483 @@
+---
+import Base from '../../shared/Base.astro';
+import Img from '../../shared/Img.astro';
+import BeforeAfter from '../../shared/BeforeAfter.astro';
+import { href, locales, composeMessage, type Model } from '../../shared/model';
+import { copy } from './copy';
+import './azulejo.css';
+interface Props {
+  model: Model;
+}
+const { model: m } = Astro.props;
+const c = copy[m.lang];
+const { s, page } = m;
+const nav = [
+  ['servicios', page.header.links.servicios],
+  ['zona', page.header.links['zona-de-trabajo']],
+  ['proceso', page.header.links['como-trabajamos']],
+  ...(m.reviews ? [['opiniones', page.header.links.opiniones]] : []),
+  ...(m.faq ? [['faq', m.faq.title]] : []),
+];
+const words = page.hero.title.split(' ');
+const last = words.pop();
+const example = composeMessage(m.lang, {
+  service: m.byId.fences.title,
+  municipality: c.muni,
+  size: c.size,
+  photos: true,
+});
+const cfg = {
+  hello: c.hello,
+  work: c.work,
+  muni: c.mun,
+  size: c.sz,
+  ph: c.ph,
+  titles: Object.fromEntries(m.services.map((x) => [x.id, x.title])),
+};
+const colors: Record<string, string> = {
+  fences: 'c-blue',
+  wells: 'c-saf',
+  stone: 'c-cream',
+  paths: 'c-terra',
+  drainage: 'c-olive',
+  clearing: 'c-cream',
+  trees: 'c-saf',
+  stumps: 'c-terra',
+};
+const layout: Record<string, string> = {
+  fences: 'az-card--big',
+  paths: 'az-card--wide',
+  clearing: 'az-card--wide',
+  stumps: 'az-card--wide',
+  drainage: 'az-card--tab',
+  trees: 'az-card--tab',
+};
+const sizes = (id: string) =>
+  id === 'fences'
+    ? '(min-width: 1000px) 50vw, 100vw'
+    : layout[id]
+      ? '(min-width: 1000px) 28vw, 100vw'
+      : '(min-width: 1000px) 24vw, (min-width: 641px) 48vw, 100vw';
+---
+
+<Base model={m} themeColor="#fbf6ec" bodyClass="az">
+  <header class="az-bar">
+    <a class="az-bar__name" href="#main">
+      {m.company}
+    </a>
+    <nav aria-label={page.header.navigationLabel}>
+      <ul>
+        {nav.map(([id, t]) => (
+          <li>
+            <a href={`#${id}`}>{t}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="az-lang" role="group" aria-label={page.header.languageLabel}>
+        {locales.map((l) => (
+          <a
+            href={href('azulejo', l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === m.lang ? 'true' : undefined}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+      <a
+        class="az-btn az-btn--sun az-btn--sm az-bar__cta"
+        href="#contacto"
+        data-wa
+        data-wa-text=""
+      >
+        {s.whatsappDialog.floatingLabel}
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="az-hero az-tile" style="background-blend-mode:normal">
+      <div class="az-wrap">
+        <div>
+          <span class="az-pill">{page.hero.eyebrow}</span>
+          <h1>
+            {words.join(' ')} <mark>{last}</mark>
+          </h1>
+          <p class="az-hero__desc">{page.hero.description}</p>
+          <div class="az-hero__cta">
+            <a class="az-btn" href="#escribe">
+              {page.hero.cta} <span aria-hidden="true">→</span>
+            </a>
+            <a class="az-btn az-btn--sun" href="#servicios">
+              {s.services.title}
+            </a>
+          </div>
+        </div>
+        <div class="az-stage" aria-hidden="false">
+          <span class="az-tag">{c.example}</span>
+          <div class="az-pic az-pic--1">
+            <Img
+              src={m.byId.fences.image}
+              alt={page.hero.imageAlt}
+              eager
+              sizes="(min-width: 1000px) 24vw, 50vw"
+              widths={[400, 700, 1000]}
+              position="62% 50%"
+            />
+          </div>
+          <div class="az-pic az-pic--2">
+            <Img
+              src={m.byId.stone.image}
+              alt=""
+              sizes="(min-width: 1000px) 20vw, 40vw"
+              widths={[400, 700]}
+            />
+          </div>
+          <div class="az-pic az-pic--3">
+            <Img
+              src={m.byId.trees.image}
+              alt=""
+              sizes="15vw"
+              widths={[300, 500]}
+            />
+          </div>
+          <div class="az-phone">
+            <div class="az-phone__head">
+              <span class="az-phone__av" aria-hidden="true">
+                {m.company.replace(/[^\p{L}]/gu, '').charAt(0) || 'V'}
+              </span>
+              <span>
+                <b>{m.company}</b>
+                <small>{c.online}</small>
+              </span>
+            </div>
+            <div class="az-chat">
+              <p class="az-msg">
+                {c.hi}
+                <time>10:41</time>
+              </p>
+              <p class="az-msg az-msg--out">
+                {example}
+                <time>10:42 ✓✓</time>
+              </p>
+              <p class="az-msg">
+                {c.reply}
+                <time>10:44</time>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="az-builder" id="escribe">
+      <div class="az-wrap">
+        <div class="az-builder__card" data-b={JSON.stringify(cfg)}>
+          <div class="az-builder__in">
+            <h2>{c.bTitle}</h2>
+            <p>{c.bIntro}</p>
+            <fieldset class="az-q">
+              <legend>
+                <span class="n">1</span>
+                {c.b1}
+              </legend>
+              <div class="az-chips">
+                {m.services.map((x, i) => (
+                  <label>
+                    <input
+                      type="radio"
+                      name="az-svc"
+                      value={x.id}
+                      checked={i === 0}
+                    />
+                    <span>{x.title}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="az-two">
+              <div class="az-q">
+                <label class="t" for="az-muni">
+                  <span class="n">2</span>
+                  {c.b2}
+                </label>
+                <input
+                  id="az-muni"
+                  class="az-input"
+                  type="text"
+                  autocomplete="address-level2"
+                  placeholder={c.ph2}
+                />
+              </div>
+              <div class="az-q">
+                <label class="t" for="az-size">
+                  <span class="n">3</span>
+                  {c.b3}
+                </label>
+                <input
+                  id="az-size"
+                  class="az-input"
+                  type="text"
+                  placeholder={c.ph3}
+                />
+              </div>
+            </div>
+            <div class="az-q">
+              <label class="az-switch">
+                <input type="checkbox" id="az-photos" role="switch" />
+                <span
+                  class="n"
+                  style="background:var(--ink);color:var(--cream);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.8rem"
+                >
+                  4
+                </span>
+                {c.b4}
+              </label>
+            </div>
+          </div>
+          <div class="az-builder__out">
+            <small>{c.preview}</small>
+            <p class="az-bubble" id="az-msg" aria-live="polite">
+              {composeMessage(m.lang, { service: m.services[0]!.title })}
+            </p>
+            <a class="az-btn" href="#contacto" data-wa data-wa-source="#az-msg">
+              {c.send} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="az-sec" id="servicios">
+      <div class="az-wrap">
+        <div class="az-head">
+          <span class="az-pill">{s.services.eyebrow}</span>
+          <h2>{s.services.title}</h2>
+          <p>{s.services.intro}</p>
+        </div>
+        <div class="az-bento">
+          {m.services.map((x) => (
+            <article class={`az-card ${colors[x.id]} ${layout[x.id] ?? ''}`}>
+              <div class="az-card__img">
+                {x.id === 'clearing' ? (
+                  <BeforeAfter
+                    beforeImg={m.clearing.before}
+                    afterImg={m.clearing.after}
+                    alt={x.imageAlt}
+                    before={s.services.media.before}
+                    after={s.services.media.after}
+                    sliderLabel={`${s.services.media.before} / ${s.services.media.after}`}
+                  />
+                ) : (
+                  <Img
+                    src={x.image}
+                    alt={x.imageAlt}
+                    sizes={sizes(x.id)}
+                    widths={[480, 800, 1200]}
+                  />
+                )}
+              </div>
+              <div class="az-card__body">
+                <h3>{x.title}</h3>
+                <p>{x.description}</p>
+                <div class="az-card__foot">
+                  <span class="az-chip">{x.price}</span>
+                  <a class="go" href="#escribe" data-pick={x.id}>
+                    {s.services.quoteLink} →
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+          <aside class="az-card az-card--ask">
+            <span class="az-pill" style="background:var(--cream)">
+              {c.ask}
+            </span>
+            <h3>{s.contact.title}</h3>
+            <a
+              class="az-btn az-btn--sm"
+              href="#contacto"
+              data-wa
+              data-wa-text=""
+              style="justify-self:start"
+            >
+              {page.hero.cta} →
+            </a>
+          </aside>
+        </div>
+        {m.sitePreview && <p class="az-foot">{s.services.priceNote}</p>}
+      </div>
+    </section>
+
+    <section class="az-sec" id="zona" style="padding-top:0">
+      <div class="az-wrap">
+        <div class="az-area az-tile">
+          <span class="az-pill" style="color:var(--ink)">
+            {s.area.eyebrow}
+          </span>
+          <p class="az-area__big" aria-hidden="true" style="margin-top:20px">
+            {m.area}
+          </p>
+          <div class="az-area__row">
+            <h2>{s.area.title}</h2>
+            <div>
+              <p>{s.area.description}</p>
+              <a
+                class="az-btn az-btn--sun"
+                href="#contacto"
+                data-wa
+                data-wa-text=""
+              >
+                {s.area.cta} →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="az-sec" id="proceso">
+      <div class="az-wrap">
+        <div
+          class="az-head"
+          style="margin-inline:auto;text-align:center;justify-items:center"
+        >
+          <span class="az-pill">{s.process.eyebrow}</span>
+          <h2>{s.process.title}</h2>
+        </div>
+        <ol class="az-steps">
+          {s.process.steps.map((st, i) => (
+            <li class="az-step">
+              <span class="az-step__n" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div class="az-step__b">
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="az-hint">
+          <p>{s.process.hint}</p>
+          <a class="az-btn" href="#contacto" data-wa data-wa-text="">
+            {s.process.cta} →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {m.reviews && (
+      <section
+        class="az-sec"
+        id="opiniones"
+        style="background:var(--cream-2);border-block:2px solid var(--ink)"
+      >
+        <div class="az-wrap">
+          <div class="az-head">
+            <span class="az-pill">{m.reviews.eyebrow}</span>
+            <h2>{m.reviews.title}</h2>
+          </div>
+          <div class="az-rev">
+            {m.reviews.items.map((r) => (
+              <figure>
+                <blockquote>{r.text}</blockquote>
+                <figcaption>
+                  <b>{r.author}</b>
+                  <span class="az-chip">{m.byId[r.service].title}</span>
+                  <span class="sr">{m.reviews!.authorHint}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p class="az-demo">
+            {m.reviews.demoLabel} — {m.reviews.disclaimer}
+          </p>
+        </div>
+      </section>
+    )}
+
+    {m.faq && (
+      <section class="az-sec" id="faq">
+        <div class="az-wrap">
+          <div
+            class="az-head"
+            style="margin-inline:auto;text-align:center;justify-items:center"
+          >
+            <span class="az-pill">{m.faq.eyebrow}</span>
+            <h2>{m.faq.title}</h2>
+          </div>
+          <div class="az-faq">
+            {m.faq.items.map((f) => (
+              <details>
+                <summary>{f.question}</summary>
+                <p>{f.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="az-sec" id="contacto" style="padding-top:0">
+      <div class="az-wrap">
+        <div class="az-contact">
+          <span class="az-pill" style="background:var(--cream)">
+            {s.contact.eyebrow}
+          </span>
+          <h2 id="contact-title">{s.contact.title}</h2>
+          <p>{s.contact.text}</p>
+          <a class="az-btn" href="#contacto" data-wa data-wa-text="">
+            {page.hero.cta} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="az-end">
+          <span>{m.company}</span>
+          <span>{c.preview2}</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="az-dock" aria-label={c.nav}>
+    <a href="#servicios">{page.header.links.servicios.split(' ')[0]}</a>
+    <a class="cta" href="#escribe">
+      {s.whatsappDialog.floatingLabel}
+    </a>
+  </nav>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-b]')!;
+  const cfg = JSON.parse(root.dataset['b']!);
+  const muni = document.getElementById('az-muni') as HTMLInputElement,
+    size = document.getElementById('az-size') as HTMLInputElement,
+    photos = document.getElementById('az-photos') as HTMLInputElement;
+  const out = document.getElementById('az-msg')!;
+  const update = () => {
+    const id =
+      root.querySelector<HTMLInputElement>('input[name=az-svc]:checked')
+        ?.value ?? 'fences';
+    const l = [cfg.hello, `${cfg.work}: ${cfg.titles[id]}`];
+    if (muni.value.trim()) l.push(`${cfg.muni}: ${muni.value.trim()}`);
+    if (size.value.trim()) l.push(`${cfg.size}: ${size.value.trim()}`);
+    if (photos.checked) l.push(cfg.ph);
+    out.textContent = l.join('\n');
+  };
+  root.addEventListener('input', update);
+  root.addEventListener('change', update);
+  update();
+  for (const a of document.querySelectorAll<HTMLElement>('[data-pick]'))
+    a.addEventListener('click', () => {
+      const r = root.querySelector<HTMLInputElement>(
+        `input[name=az-svc][value=${a.dataset['pick']}]`,
+      );
+      if (r) {
+        r.checked = true;
+        update();
+      }
+    });
+</script>

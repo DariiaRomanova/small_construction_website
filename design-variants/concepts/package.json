@@ -1,0 +1,40 @@
+{
+  "name": "valencia-landing-concepts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4330",
+    "build": "astro check && astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 5330",
+    "lint": "eslint . --max-warnings 0",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "verify": "npm run lint && npm run format:check && npm test"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant": "*",
+    "@fontsource-variable/literata": "*",
+    "@fontsource-variable/manrope": "*",
+    "@fontsource-variable/onest": "*",
+    "@fontsource-variable/rubik": "*",
+    "@fontsource-variable/unbounded": "*",
+    "@fontsource/ibm-plex-mono": "*",
+    "@fontsource/ibm-plex-sans": "*",
+    "astro": "6.4.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "*",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.2",
+    "eslint": "10.14.0",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-astro": "3.2.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2"
+  }
+}

@@ -1,0 +1,127 @@
+---
+import { getWhatsAppUrl } from '../data/whatsapp';
+import type { SectionsContent } from '../data/types';
+interface Props {
+  number: string | null;
+  content: SectionsContent['whatsappDialog'];
+}
+const { number, content } = Astro.props;
+const base = getWhatsAppUrl(number);
+---
+
+<dialog
+  id="wa-dialog"
+  class="wa-dialog"
+  aria-labelledby="wa-dialog-title"
+  aria-describedby="wa-dialog-desc"
+  data-wa-dialog
+  data-wa-base={base ?? ''}
+>
+  <h2 id="wa-dialog-title">{content.title}</h2>
+  <p id="wa-dialog-desc">{content.description}</p>
+  <pre class="wa-dialog__msg" data-wa-preview hidden></pre>
+  <form method="dialog" class="wa-dialog__actions">
+    <button type="submit" class="wa-dialog__cancel">
+      {content.cancel}
+    </button>
+    {base ? (
+      <a
+        class="wa-dialog__ok"
+        href={base}
+        target="_blank"
+        rel="noopener"
+        data-wa-confirm
+      >
+        {content.confirm}
+      </a>
+    ) : (
+      <span class="wa-dialog__ok" aria-disabled="true" data-wa-confirm>
+        {content.confirm}
+      </span>
+    )}
+  </form>
+  {!base && (
+    <a class="wa-dialog__contact" href="#contacto" data-wa-contact>
+      {content.contact}
+    </a>
+  )}
+</dialog>
+<script>
+  import '../shared/wa';
+</script>
+<style is:global>
+  .wa-dialog {
+    width: min(calc(100% - 32px), 460px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px;
+    border: 1px solid var(--wa-line, #ccc);
+    border-radius: var(--wa-radius, 8px);
+    background: var(--wa-bg, #fff);
+    color: var(--wa-fg, #111);
+    font-family: var(--wa-font, inherit);
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+  .wa-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+  .wa-dialog h2 {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  .wa-dialog p {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .wa-dialog__msg {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    font: inherit;
+    font-size: 0.9rem;
+    background: var(--wa-soft, #f2f2f2);
+    border-left: 3px solid var(--wa-accent, #25d366);
+  }
+  .wa-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .wa-dialog__actions > * {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--wa-btn-radius, 6px);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .wa-dialog__cancel {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+  }
+  .wa-dialog__ok {
+    background: var(--wa-accent, #25d366);
+    color: var(--wa-accent-ink, #fff);
+    border: 1px solid transparent;
+  }
+  .wa-dialog__ok[aria-disabled='true'] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .wa-dialog__contact {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-top: 12px;
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>

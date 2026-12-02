@@ -1,0 +1,62 @@
+{
+  "approved": "2026-11-15",
+  "purpose": "General service illustrations, not completed company projects",
+  "images": [
+    {
+      "id": "wells",
+      "file": "service-wells.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3585357,
+      "sha256": "9518a15dc44da902d80bd8c6cab4c4261ce5082f45018fd71b91964d95bc067d"
+    },
+    {
+      "id": "stone",
+      "file": "service-stone.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3835132,
+      "sha256": "70e6b5be172213fbe6b5a4bf548130bf024ceb58b0b06d37d81a73e8cc5bcd80"
+    },
+    {
+      "id": "paths",
+      "file": "service-paths.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4233172,
+      "sha256": "0687bd50064fd5e72afb9a10fad340078bba8d0def08ed1418a22eb6d0634842"
+    },
+    {
+      "id": "drainage",
+      "file": "service-drainage.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3620489,
+      "sha256": "815193c170dda180fdb71d9fb91506d5e2b4c0c3fe6903ef8ad8a20d5149f4ef"
+    },
+    {
+      "id": "clearing",
+      "file": "service-clearing.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3586703,
+      "sha256": "446e2b6440d465e67ee338ad22f104177f6b1b21ab01cc68a8d49491bebb5c11"
+    },
+    {
+      "id": "trees",
+      "file": "service-trees.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3595701,
+      "sha256": "34899f7209310493f4a9f83ba281eb65253c7e45894c45fee717bf3cfad27442"
+    },
+    {
+      "id": "stumps",
+      "file": "service-stumps.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3942939,
+      "sha256": "e1e8900330fe4aba73cd7d53a5c9fbfb6c75ae474d941c6846e1cd2a74523293"
+    }
+  ]
+}

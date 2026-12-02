@@ -1,0 +1,35 @@
+---
+import '../shared/base.css';
+import WhatsAppDialog from './WhatsAppDialog.astro';
+import type { Model } from './model';
+interface Props {
+  model: Model;
+  title?: string;
+  themeColor?: string;
+  bodyClass?: string;
+}
+const { model, title, themeColor = '#ffffff', bodyClass = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={model.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={themeColor} />
+    <title>{title ?? model.page.title}</title>
+    <meta name="description" content={model.page.description} />
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip" href="#main">
+      {model.page.header.skipLink}
+    </a>
+    <slot />
+    <WhatsAppDialog
+      number={model.whatsappNumber}
+      content={model.s.whatsappDialog}
+    />
+  </body>
+</html>

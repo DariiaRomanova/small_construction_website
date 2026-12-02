@@ -1,0 +1,630 @@
+---
+import { concepts } from '../data/concepts';
+const langs = ['es', 'ru', 'en'] as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Four landing concepts</title>
+    <meta
+      name="description"
+      content="Four genuinely different creative directions for the Valencia fences and groundwork landing page."
+    />
+    <style is:global>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      :root {
+        --bg: #f4f2ee;
+        --ink: #15171a;
+        --mute: #5d636b;
+        --line: #d8d4cb;
+        --card: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111315;
+          --ink: #f1efea;
+          --mute: #a2a7ad;
+          --line: #2c3035;
+          --card: #1a1d20;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      dl {
+        margin: 0;
+      }
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid #e8672a;
+        outline-offset: 3px;
+      }
+      .w {
+        width: min(1280px, 100% - 40px);
+        margin-inline: auto;
+      }
+      header.top {
+        padding: 72px 0 40px;
+        border-bottom: 1px solid var(--line);
+      }
+      header.top p.k {
+        font-size: 0.78rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      header.top h1 {
+        font-size: clamp(2.4rem, 6vw, 5rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin: 14px 0 20px;
+        max-width: 16ch;
+      }
+      header.top p.l {
+        max-width: 46rem;
+        color: var(--mute);
+        font-size: 1.15rem;
+      }
+      .jump {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .jump a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        text-decoration: none;
+        background: var(--card);
+      }
+      .jump a:hover {
+        border-color: var(--ink);
+      }
+      section {
+        padding-block: 56px;
+        border-bottom: 1px solid var(--line);
+      }
+      h2.s {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        letter-spacing: -0.02em;
+        margin-bottom: 24px;
+      }
+      .audit {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .audit > div {
+        padding: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .audit h3 {
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--mute);
+        margin-bottom: 12px;
+      }
+      .audit li {
+        padding-block: 5px;
+        font-size: 0.95rem;
+      }
+      .audit li::before {
+        content: '— ';
+        color: var(--mute);
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .thumb {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #888;
+        border-bottom: 1px solid var(--line);
+      }
+      .thumb iframe {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1440px;
+        height: 900px;
+        border: 0;
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+      .card .b {
+        padding: 24px;
+        display: grid;
+        gap: 14px;
+        flex: 1;
+      }
+      .card h3 {
+        font-size: 1.9rem;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .card h3 small {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--mute);
+        letter-spacing: 0;
+        margin-top: 4px;
+      }
+      .card .tm {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      .card ul li {
+        position: relative;
+        padding: 4px 0 4px 18px;
+        font-size: 0.94rem;
+      }
+      .card ul li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.85em;
+        width: 8px;
+        height: 2px;
+        background: var(--ink);
+      }
+      .sw {
+        display: flex;
+        gap: 6px;
+      }
+      .sw i {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgb(128 128 128 / 0.5);
+      }
+      dl.meta {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 4px 14px;
+        font-size: 0.88rem;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      dl.meta dt {
+        color: var(--mute);
+      }
+      .open {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 6px;
+      }
+      .open a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 20px;
+        border-radius: 999px;
+        border: 1px solid var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .open a.main {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .open a:hover {
+        opacity: 0.8;
+      }
+      .cmp-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .cmp-bar label {
+        display: grid;
+        gap: 4px;
+        font-size: 0.78rem;
+        color: var(--mute);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .cmp-bar select,
+      .seg button {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+      }
+      .seg {
+        display: flex;
+        align-self: end;
+      }
+      .seg button {
+        border-radius: 0;
+        cursor: pointer;
+      }
+      .seg button:first-child {
+        border-radius: 10px 0 0 10px;
+      }
+      .seg button:last-child {
+        border-radius: 0 10px 10px 0;
+        border-left: 0;
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .cmp {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .pane {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--card);
+      }
+      .pane h3 {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .frame {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        background: #777;
+      }
+      .frame iframe {
+        border: 0;
+        background: #fff;
+        transform-origin: 0 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      footer {
+        padding: 40px 0 72px;
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      @media (max-width: 900px) {
+        .audit,
+        .cards,
+        .cmp {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="w">
+        <p class="k">Valencia · Fences &amp; groundwork · Creative review</p>
+        <h1>Four landing page concepts</h1>
+        <p class="l">
+          The previous four versions were one template in four colour schemes.
+          These are four different pages: different layout logic, navigation,
+          typography, imagery treatment and call-to-action mechanic. Same facts,
+          same three languages, same WhatsApp-first goal.
+        </p>
+        <nav class="jump" aria-label="Sections">
+          <a href="#audit">What we found</a>
+          <a href="#concepts">The four concepts</a>
+          <a href="#compare">Compare side by side</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="audit">
+      <div class="w">
+        <h2 class="s">What we found in the existing designs</h2>
+        <div class="audit">
+          <div>
+            <h3>Strengths to keep</h3>
+            <ul>
+              <li>
+                Consistent Mediterranean photography: olive groves, dry-stone,
+                anthracite lamas
+              </li>
+              <li>
+                Clear ES / RU / EN copy and one honest conversion: a WhatsApp
+                message
+              </li>
+              <li>
+                Useful media: clearing before/after, drainage install/result
+              </li>
+              <li>
+                Accessibility discipline, noindex preview gating, labelled demo
+                prices and reviews
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Weaknesses</h3>
+            <ul>
+              <li>
+                “Four versions” share one skeleton: same hero, same card grid,
+                same order
+              </li>
+              <li>No brand identity — only a bracketed name placeholder</li>
+              <li>
+                Primary CTA sits detached at the bottom-right of the hero; a
+                large square floating button covers content
+              </li>
+              <li>
+                Fences (the main service) is visually equal to the other seven
+              </li>
+              <li>
+                Nothing helps the visitor write the “useful first message” the
+                business needs
+              </li>
+              <li>
+                Service area is a thin text block; the eyebrow line is repeated
+                twice
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>What the concepts change</h3>
+            <ul>
+              <li>
+                Four distinct information architectures and navigation patterns
+              </li>
+              <li>Fences promoted to the lead in every concept</li>
+              <li>
+                CTA anchored to the headline and repeated at decision points
+              </li>
+              <li>
+                Two concepts help compose the WhatsApp message (Plano, Azulejo)
+              </li>
+              <li>Richer service-area and process treatments</li>
+              <li>
+                Self-hosted fonts with Cyrillic support; reduced-motion
+                respected
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="w">
+        <h2 class="s">The four concepts</h2>
+        <div class="cards">
+          {concepts.map((c) => (
+            <article class="card" id={c.id}>
+              <div class="thumb" data-thumb>
+                <iframe
+                  src={`/${c.id}/es/`}
+                  title={`${c.name} preview`}
+                  loading="lazy"
+                  tabindex="-1"
+                  aria-hidden="true"
+                ></iframe>
+              </div>
+              <div class="b">
+                <p class="tm">Designed by: {c.team}</p>
+                <h3>
+                  {c.name}
+                  <small>{c.tagline}</small>
+                </h3>
+                <p>{c.rationale}</p>
+                <ul>
+                  {c.unique.map((u) => (
+                    <li>{u}</li>
+                  ))}
+                </ul>
+                <div
+                  class="sw"
+                  role="img"
+                  aria-label={`Palette: ${c.palette.join(', ')}`}
+                >
+                  {c.palette.map((p) => (
+                    <i style={`background:${p}`}></i>
+                  ))}
+                </div>
+                <dl class="meta">
+                  <dt>Type</dt>
+                  <dd>{c.type}</dd>
+                  <dt>CTA</dt>
+                  <dd>{c.cta}</dd>
+                  <dt>Best for</dt>
+                  <dd>{c.bestFor}</dd>
+                  <dt>Trade-off</dt>
+                  <dd>{c.tradeoff}</dd>
+                  <dt>Inspired by</dt>
+                  <dd>{c.refs}</dd>
+                </dl>
+                <div class="open">
+                  <a class="main" href={`/${c.id}/es/`}>
+                    Open ES
+                  </a>
+                  {langs.slice(1).map((l) => (
+                    <a href={`/${c.id}/${l}/`}>{l.toUpperCase()}</a>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="w">
+        <h2 class="s">Compare side by side</h2>
+        <div class="cmp-bar">
+          <label>
+            Left
+            <select id="a">
+              {concepts.map((c, i) => (
+                <option value={c.id} selected={i === 0}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Right
+            <select id="b">
+              {concepts.map((c, i) => (
+                <option value={c.id} selected={i === 1}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Language
+            <select id="l">
+              {langs.map((l) => (
+                <option value={l}>{l.toUpperCase()}</option>
+              ))}
+            </select>
+          </label>
+          <div class="seg" role="group" aria-label="Viewport">
+            <button type="button" data-vp="1440" aria-pressed="true">
+              Desktop
+            </button>
+            <button type="button" data-vp="390" aria-pressed="false">
+              Mobile
+            </button>
+          </div>
+        </div>
+        <div class="cmp">
+          <div class="pane">
+            <h3 id="ta"></h3>
+            <div class="frame" data-frame>
+              <iframe title="Left concept" id="fa"></iframe>
+            </div>
+          </div>
+          <div class="pane">
+            <h3 id="tb"></h3>
+            <div class="frame" data-frame>
+              <iframe title="Right concept" id="fb"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="w">
+        All four pages are noindex demo builds. Company name, WhatsApp number,
+        prices and reviews are placeholders from the original brief.
+      </div>
+    </footer>
+
+    <script>
+      // Scale the 1440x900 thumbnails to their card width.
+      const fit = () =>
+        document.querySelectorAll<HTMLElement>('[data-thumb]').forEach((t) => {
+          const f = t.querySelector('iframe')!;
+          f.style.transform = `scale(${t.clientWidth / 1440})`;
+        });
+      new ResizeObserver(fit).observe(document.body);
+      fit();
+      // Compare view.
+      const names: Record<string, string> = {
+        almanaque: 'Almanaque',
+        plano: 'Plano',
+        horizonte: 'Horizonte',
+        azulejo: 'Azulejo',
+      };
+      const $ = (id: string) =>
+        document.getElementById(id) as HTMLSelectElement;
+      let vp = 1440;
+      const render = () => {
+        const frames = document.querySelectorAll<HTMLElement>('[data-frame]');
+        [
+          ['a', 'fa', 'ta'],
+          ['b', 'fb', 'tb'],
+        ].forEach(([sel, fid, tid], i) => {
+          const concept = $(sel!).value,
+            lang = $('l').value;
+          const f = document.getElementById(fid!) as HTMLIFrameElement;
+          const url = `/${concept}/${lang}/`;
+          if (!f.src.endsWith(url)) f.src = url;
+          document.getElementById(tid!)!.textContent =
+            `${names[concept]} · ${lang.toUpperCase()}`;
+          const box = frames[i]!;
+          const w = box.clientWidth;
+          const scale = Math.min(1, w / vp);
+          const h = vp === 1440 ? 900 : 844;
+          f.style.width = vp + 'px';
+          f.style.height = h + 'px';
+          f.style.transform = `scale(${scale})`;
+          f.style.left = vp === 1440 ? '0' : `${(w - vp * scale) / 2}px`;
+          box.style.height = h * scale + 'px';
+        });
+      };
+      for (const id of ['a', 'b', 'l'])
+        $(id).addEventListener('change', render);
+      document.querySelectorAll<HTMLButtonElement>('[data-vp]').forEach((b) =>
+        b.addEventListener('click', () => {
+          vp = Number(b.dataset['vp']);
+          document
+            .querySelectorAll('[data-vp]')
+            .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          render();
+        }),
+      );
+      new ResizeObserver(render).observe(document.body);
+      render();
+    </script>
+  </body>
+</html>

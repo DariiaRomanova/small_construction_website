@@ -1,0 +1,29 @@
+---
+interface Props {
+  as?: 'div' | 'figure' | 'article';
+  variant?: 'default' | 'review';
+}
+const { as: Tag = 'div', variant = 'default' } = Astro.props;
+---
+
+<Tag class:list={['card', { 'card--review': variant === 'review' }]}>
+  <slot />
+</Tag>
+<style>
+  .card {
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .card--review {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-6);
+    background: var(--color-canvas);
+  }
+</style>

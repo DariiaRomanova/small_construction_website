@@ -1,0 +1,71 @@
+---
+import type { Locale } from '../data/types';
+
+interface Props {
+  lang: Locale;
+  label: string;
+  pagePath?: '' | 'privacy/';
+}
+const { lang, label, pagePath = '' } = Astro.props;
+const names = { es: 'Español', ru: 'Русский', en: 'English' };
+const languages = [
+  { locale: 'es', label: 'Es' },
+  { locale: 'ru', label: 'Ru' },
+  { locale: 'en', label: 'En' },
+] as const;
+---
+
+<nav aria-label={label} data-language-switcher>
+  <ul>
+    {languages.map(({ locale, label }) => (
+      <li>
+        <a
+          class="hover-surface"
+          href={`/${locale}/${pagePath}`}
+          lang={locale}
+          hreflang={locale}
+          aria-label={names[locale]}
+          aria-current={locale === lang ? 'page' : undefined}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  import '../scripts/language-switcher';
+</script>
+
+<style>
+  ul {
+    display: flex;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-button);
+    color: var(--color-language);
+    text-decoration: none;
+  }
+  a[aria-current='page'] {
+    color: var(--color-language-active);
+    font-weight: var(--font-bold);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--color-language-active);
+    }
+  }
+</style>

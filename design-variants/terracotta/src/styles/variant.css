@@ -1,0 +1,194 @@
+body[data-design] h1,
+body[data-design] h2 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+}
+body[data-design] .eyebrow::before {
+  display: none;
+}
+body[data-design] #inicio.hero .eyebrow {
+  color: var(--color-action);
+}
+body[data-design] #inicio.hero h1 {
+  overflow-wrap: normal;
+}
+body[data-design] #inicio.hero .button--hero {
+  width: auto;
+}
+body[data-design] .button:not(.button--secondary),
+body[data-design] .steps__number,
+body[data-design] .reviews__initial {
+  color: var(--color-action-contrast);
+}
+body[data-design] .services__tile {
+  padding: 0;
+}
+body[data-design] .services__thumbnail {
+  border-radius: var(--radius-photo) var(--radius-photo) 0 0;
+}
+body[data-design] .services__tile-copy {
+  padding: var(--space-4);
+}
+body[data-design] .reviews {
+  background: var(--color-section);
+}
+body[data-design] .reviews__demo {
+  background: var(--color-surface);
+}
+body[data-design] .steps > li {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-divider);
+}
+body[data-design] .steps__number {
+  background: none;
+  color: var(--color-action);
+  border-radius: 0;
+  justify-content: start;
+  font-family: var(--font-heading-family);
+  font-size: 30px;
+  font-weight: var(--font-heading-weight);
+}
+body[data-design] .steps > li:hover .steps__number {
+  background: none;
+}
+body[data-design] .dark-surface .text-link {
+  color: var(--color-text-inverse);
+}
+body[data-design] .dark-surface .text-link:hover {
+  background: color-mix(in srgb, var(--color-text-inverse) 15%, transparent);
+}
+@media (max-width: 767px) {
+  body[data-design] .steps > li {
+    padding-left: 0;
+    display: grid;
+    grid-template-columns: var(--space-8) minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+  body[data-design] .steps__number {
+    position: static;
+    grid-row: span 2;
+    width: var(--space-8);
+    height: var(--space-8);
+    margin: 0;
+  }
+  body[data-design] .steps > li > p {
+    grid-column: 2;
+  }
+}
+
+body[data-design] #inicio.hero.hero--media {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--container-gutter) 0;
+  color: var(--color-text);
+  background: var(--color-canvas);
+}
+body[data-design] #inicio.hero--media .hero__media {
+  position: relative;
+  inset: auto;
+  height: 320px;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+body[data-design] #inicio.hero--media .hero__media::after {
+  display: none;
+}
+body[data-design] #inicio.hero--media .hero__container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-6);
+}
+body[data-design] #inicio.hero .hero__copy {
+  max-width: none;
+}
+body[data-design] #inicio.hero .hero__description {
+  color: var(--color-text-secondary);
+}
+body[data-design] #inicio.hero .hero__action {
+  align-self: stretch;
+  max-width: none;
+}
+body[data-design] .services__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-8);
+}
+body[data-design] .services__tile {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-4);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-divider);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-4) 0;
+}
+body[data-design] .services__thumbnail {
+  height: 110px;
+  aspect-ratio: auto;
+  border-radius: var(--radius-photo);
+}
+body[data-design] .services__tile-copy {
+  padding: var(--space-2) 0;
+  align-content: space-between;
+}
+body[data-design] .services__tile-copy strong {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: 20px;
+  line-height: 28px;
+}
+body[data-design] .steps h3,
+body[data-design] .reviews blockquote {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+}
+@media (min-width: 768px) {
+  body[data-design] #inicio.hero.hero--media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: var(--space-10);
+    padding-block: var(--space-10);
+    padding-inline: max(
+      var(--container-gutter),
+      calc((100% - var(--container-max)) / 2)
+    );
+    min-height: 0;
+  }
+  body[data-design] #inicio.hero--media .hero__media {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
+    min-height: 470px;
+  }
+  body[data-design] #inicio.hero--media .hero__container {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    padding-block: var(--space-6);
+  }
+  body[data-design] #inicio.hero h1 {
+    max-width: 13ch;
+  }
+  body[data-design] .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body[data-design] .services__tile {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+
+body[data-design] .reviews__grid .card--review {
+  background: transparent;
+  box-shadow: none;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  padding: var(--space-6) 0;
+}

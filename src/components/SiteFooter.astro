@@ -1,0 +1,64 @@
+---
+import Container from './Container.astro';
+import type { Locale, SectionsContent } from '../data/types';
+interface Props {
+  lang: Locale;
+  companyName: string;
+  content: SectionsContent['footer'];
+  privacyReady: boolean;
+}
+const { lang, companyName, content, privacyReady } = Astro.props;
+---
+
+<footer id="pie">
+  <Container>
+    <div class="footer" data-enter="bottom">
+      <p>{companyName}</p>
+      <div class="footer__links">
+        <a href={`/${lang}/#contacto`}>{content.contact}</a>
+        {privacyReady && <a href={`/${lang}/privacy/`}>{content.privacy}</a>}
+      </div>
+    </div>
+  </Container>
+</footer>
+<style>
+  footer {
+    padding-block: var(--space-8);
+    background: var(--color-dark);
+    color: var(--color-text-inverse);
+  }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--grid-gap);
+  }
+  p {
+    margin: 0;
+    font-weight: var(--font-bold);
+    overflow-wrap: anywhere;
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: var(--color-text-inverse);
+    font-size: var(--font-link-size);
+    line-height: var(--font-link-leading);
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+  a:focus-visible {
+    outline-color: var(--color-text-inverse);
+    box-shadow: 0 0 0 2px var(--color-dark);
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import Card from './Card.astro';
+import type { Locale, ProjectPhoto } from '../data/types';
+interface Props {
+  photo: ProjectPhoto;
+  lang: Locale;
+  featured?: boolean;
+}
+const { photo, lang, featured = false } = Astro.props;
+if (!photo.alt[lang]?.trim() || !photo.caption[lang]?.trim())
+  throw new Error(
+    'Published project photos require translated alt and caption.',
+  );
+---
+
+<Card as="figure">
+  <div class="project-photo-frame photo-zoom">
+    <Picture
+      src={photo.image}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={[320, 480, 640, 960, 1280].filter((w) => w <= photo.image.width)}
+      sizes={
+        featured
+          ? '(min-width: 1200px) 44vw, (min-width: 768px) 46vw, calc(100vw - 66px)'
+          : '(min-width: 1200px) 22vw, (min-width: 768px) 46vw, calc(100vw - 66px)'
+      }
+      alt={photo.alt[lang]}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <figcaption>{photo.caption[lang]}</figcaption>
+</Card>
+<style>
+  :global(.gallery__item img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .project-photo-frame {
+    border-radius: var(--radius-photo);
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+    overflow-wrap: anywhere;
+  }
+</style>

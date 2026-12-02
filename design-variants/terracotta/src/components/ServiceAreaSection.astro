@@ -1,0 +1,99 @@
+---
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import EditorialImage from './EditorialImage.astro';
+import type { ImageMetadata } from 'astro';
+import type { SectionsContent } from '../data/types';
+interface Props {
+  content: SectionsContent['area'];
+  area: string | null;
+  about: readonly string[];
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const { content, area, about, image, imageAlt = '' } = Astro.props;
+---
+
+<section
+  id="zona-de-trabajo"
+  class="page-section page-section--muted"
+  aria-labelledby="area-title"
+>
+  <Container>
+    <div
+      class:list={['area__layout', { 'area__layout--photo': Boolean(image) }]}
+    >
+      {image && (
+        <figure class="area__photo" data-enter="left">
+          <EditorialImage
+            image={image}
+            alt={imageAlt}
+            sizes="auto, (min-width: 1440px) 640px, (min-width: 768px) 50vw, 100vw"
+          />
+        </figure>
+      )}
+      <div class="area__copy" data-enter="right">
+        <SectionHeading
+          id="area-title"
+          title={content.title}
+          eyebrow={content.eyebrow}
+        />
+        {!area && <p class="area__location">{content.placeholder}</p>}
+        <p>{content.description}</p>
+        <div class="area__link whatsapp-action">
+          <a
+            class="text-link text-link--cta hover-surface"
+            href="#contacto"
+            data-whatsapp-trigger
+          >
+            {content.cta}
+          </a>
+        </div>
+      </div>
+    </div>
+    {about.length > 0 && (
+      <div id="empresa" class="area__about" data-enter="left">
+        <h3>{content.aboutTitle}</h3>
+        {about.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    )}
+  </Container>
+</section>
+<style>
+  .area__layout {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  .area__copy {
+    min-width: 0;
+  }
+  .area__photo {
+    margin: 0;
+    height: 235px;
+    overflow: hidden;
+    border-radius: var(--radius-photo);
+  }
+  @media (min-width: 768px) {
+    .area__layout--photo {
+      grid-template-columns: 1.08fr 1fr;
+      gap: var(--space-12);
+    }
+    .area__photo {
+      height: 340px;
+    }
+  }
+  .area__location {
+    font-weight: var(--font-bold);
+  }
+  .area__link {
+    margin-top: var(--space-4);
+  }
+  .area__about {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-divider);
+  }
+</style>

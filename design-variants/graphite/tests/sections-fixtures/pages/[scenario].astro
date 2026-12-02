@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../src/layouts/BaseLayout.astro';
+import ServicesSection from '../../../src/components/ServicesSection.astro';
+import ServiceAreaSection from '../../../src/components/ServiceAreaSection.astro';
+import WorkProcessSection from '../../../src/components/WorkProcessSection.astro';
+import ProjectsGallerySection from '../../../src/components/ProjectsGallerySection.astro';
+import FaqSection from '../../../src/components/FaqSection.astro';
+import ContactSection from '../../../src/components/ContactSection.astro';
+import WhatsAppDialog from '../../../src/components/WhatsAppDialog.astro';
+import ReviewsSection from '../../../src/components/ReviewsSection.astro';
+import PrivacyContent from '../../../src/components/PrivacyContent.astro';
+import { content, locales } from '../../../src/data/locales';
+import serviceImage from '../../../src/assets/images/service-fence.png';
+import {
+  serviceImages,
+  drainageInstallationImage,
+} from '../../../src/data/service-images';
+import type { Locale, Project } from '../../../src/data/types';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    ['full', 'empty', 'privacy'].map((mode) => ({
+      params: { scenario: `${lang}-${mode}` },
+      props: { lang, mode },
+    })),
+  );
+}
+interface Props {
+  lang: Locale;
+  mode: string;
+}
+const { lang, mode } = Astro.props;
+const page = content[lang];
+const testCaption = {
+  es: 'Fixture de prueba',
+  ru: 'Тестовый пример',
+  en: 'Test fixture',
+};
+// Isolated test data only. Never imported into the application registry.
+const project: Project = {
+  id: 'test-only',
+  approved: true,
+  real: true,
+  photos: [0, 1, 2].map((index) => ({
+    id: `test-${index}`,
+    image: serviceImage,
+    alt: testCaption,
+    caption: testCaption,
+  })),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={page.title}
+  description={page.description}
+  pagePath={mode === 'privacy' ? 'privacy/' : ''}
+>
+  {mode === 'privacy' ? (
+    <PrivacyContent
+      lang={lang}
+      content={{ ...page.sections.privacy, paragraphs: [testCaption[lang]] }}
+    />
+  ) : (
+    <>
+      <h1>{testCaption[lang]}</h1>
+      <ServicesSection
+        content={page.sections.services}
+        images={serviceImages}
+        drainageInstallationImage={drainageInstallationImage}
+        lang={lang}
+        samplePrices={false}
+      />
+      <ServiceAreaSection
+        content={page.sections.area}
+        area={mode === 'full' ? testCaption[lang] : null}
+        about={mode === 'full' ? [testCaption[lang]] : []}
+      />
+      <WorkProcessSection content={page.sections.process} />
+      <ReviewsSection
+        content={page.sections.reviews}
+        services={page.sections.services.items}
+        demo={mode === 'full'}
+      />
+      <ProjectsGallerySection
+        projects={
+          mode === 'full'
+            ? [project]
+            : [
+                { ...project, approved: false },
+                { ...project, real: false },
+              ]
+        }
+        lang={lang}
+        content={page.sections.gallery}
+        contact={page.hero}
+        whatsappNumber={null}
+      />
+      <FaqSection
+        content={
+          mode === 'full'
+            ? page.sections.faq
+            : { ...page.sections.faq, items: [] }
+        }
+      />
+      <ContactSection
+        lang={lang}
+        content={page.sections}
+        contact={page.hero}
+        whatsappNumber={null}
+        formEndpoint={
+          mode === 'full' ? 'https://forms.example.invalid/request' : null
+        }
+        formNotice={testCaption[lang]}
+        privacyReady={mode === 'full'}
+      />
+      {mode === 'full' && (
+        <WhatsAppDialog
+          number="12345678901"
+          content={page.sections.whatsappDialog}
+        />
+      )}
+    </>
+  )}
+</BaseLayout>

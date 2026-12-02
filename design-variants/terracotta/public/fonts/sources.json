@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "sha256": "51ca196f49a33e79e7870ff88ebd2829a3f627a51e7d690986618f0e7ad2b52d",
+      "sourceUrl": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5a7duw.woff2",
+      "file": "noto-sans-latin.woff2",
+      "bytes": 35820
+    },
+    {
+      "sha256": "6d5a79315528df191b9d86f97b0c4272a8b588fcb166773fe6588ac795de0613",
+      "sourceUrl": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5aDdu2ui.woff2",
+      "file": "noto-sans-latin-ext.woff2",
+      "bytes": 167960
+    },
+    {
+      "sha256": "6ab64433de6077ca5ad31b05420450ce986a616a4ea47b6ad16f3217055dafc3",
+      "sourceUrl": "https://fonts.gstatic.com/s/notosans/v42/o-0bIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjc5ardu2ui.woff2",
+      "file": "noto-sans-cyrillic.woff2",
+      "bytes": 20080
+    }
+  ],
+  "version": "Google Fonts v42",
+  "family": "Noto Sans"
+}

@@ -1,0 +1,142 @@
+/* Values from DESIGN.md; viewport rules apply equally to every locale. */
+:root {
+  --color-canvas: #f8f8f4;
+  --color-section: #eeeee8;
+  --color-surface: #fff;
+  --color-text: #111;
+  --color-text-secondary: #242424;
+  --color-language: #626262;
+  --color-language-active: #404040;
+  --color-text-inverse: #fff;
+  --color-action: #33564b;
+  --color-action-hover: #28453c;
+  --color-action-pressed: #20392f;
+  --color-divider: #d5dad2;
+  --color-control-border: #7b897f;
+  --color-hero-cta-border: #b7c8be;
+  --color-dark: #25372f;
+  --color-hero-scrim: #0f130f;
+  --color-error: #9a302d;
+  --color-success: #2e633f;
+  --gradient-button: radial-gradient(
+    ellipse at 25% 0%,
+    var(--color-action) 0%,
+    var(--color-action-hover) 70%,
+    var(--color-action-pressed) 100%
+  );
+  --gradient-button-hover: radial-gradient(
+    ellipse at 25% 0%,
+    var(--color-action) 0%,
+    var(--color-action-hover) 45%,
+    var(--color-action-pressed) 100%
+  );
+  --gradient-button-pressed: linear-gradient(
+    180deg,
+    var(--color-action-hover) 0%,
+    var(--color-action-pressed) 100%
+  );
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --font-family: 'Noto Sans', Arial, sans-serif;
+  --font-regular: 400;
+  --font-bold: 700;
+  --font-body-size: 17px;
+  --font-body-leading: 24px;
+  --font-caption-size: 15px;
+  --font-caption-leading: 22px;
+  --font-button-size: 16px;
+  --font-button-leading: 20px;
+  --font-link-size: 16px;
+  --font-link-leading: 24px;
+  --font-hero-size: 38px;
+  --font-hero-leading: 40px;
+  --font-hero-tracking: -0.015em;
+  --font-hero-description-size: 17px;
+  --font-hero-description-leading: 24px;
+  --font-section-size: 30px;
+  --font-section-leading: 36px;
+  --font-card-size: 20px;
+  --font-card-leading: 26px;
+  --container-max: 1280px;
+  --container-gutter: 20px;
+  --grid-gap: 16px;
+  --section-padding: 32px;
+  --hero-copy-max: 620px;
+  --font-label-size: 12px;
+  --font-label-leading: 18px;
+  --font-review-size: 17px;
+  --font-review-leading: 26px;
+  --font-review-stars-size: 20px;
+  --radius-round: 50%;
+  --hero-scrim-opacity: 72%;
+  --hero-scrim-edge: 85%;
+  --hero-desktop-height: 520px;
+  --hero-tablet-height: 440px;
+  --button-height: 48px;
+  --touch-target: 44px;
+  --header-row-height: 64px;
+  --header-desktop-height: 76px;
+  --header-height: 0px;
+  --layer-header: 10;
+  --layer-floating-action: 11;
+  --layer-skip-link: 20;
+  --hero-button-height: 48px;
+  --radius-button: 6px;
+  --radius-card: 8px;
+  --radius-photo: 5px;
+  --radius-input: 4px;
+  --heading-gap: 24px;
+  --shadow-card: 0 1px 2px rgb(25 46 36 / 5%), 0 3px 8px rgb(25 46 36 / 7%);
+  --shadow-button: 0 2px 4px rgb(25 46 36 / 15%);
+  --shadow-button-pressed: 0 1px 2px rgb(25 46 36 / 12%);
+  --transition-control: 160ms ease-out;
+  --transition-disclosure: 200ms ease-out;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --font-review-size: 16px;
+    --container-gutter: 32px;
+    --grid-gap: 20px;
+    --section-padding: 48px;
+    --font-body-leading: 26px;
+    --font-hero-size: 52px;
+    --font-hero-leading: 56px;
+    --font-hero-tracking: -0.024em;
+    --font-hero-description-size: 20px;
+    --font-hero-description-leading: 28px;
+    --font-section-size: 36px;
+    --font-section-leading: 42px;
+    --font-card-size: 22px;
+    --font-card-leading: 28px;
+    --heading-gap: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --hero-scrim-edge: max(55%, 764px);
+    --container-gutter: 64px;
+    --grid-gap: 24px;
+    --section-padding: 64px;
+    --font-hero-size: 64px;
+    --font-hero-leading: 68px;
+    --font-hero-description-size: 20px;
+    --font-hero-description-leading: 28px;
+    --hero-button-height: 52px;
+    --font-section-size: 42px;
+    --font-section-leading: 48px;
+    --font-card-size: 24px;
+    --font-card-leading: 30px;
+  }
+}

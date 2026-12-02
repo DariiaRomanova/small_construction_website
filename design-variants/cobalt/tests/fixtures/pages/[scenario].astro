@@ -1,0 +1,47 @@
+---
+// Test-only routes: this srcDir is never used by the application build.
+import BaseLayout from '../../../src/layouts/BaseLayout.astro';
+import HeroSection from '../../../src/components/HeroSection.astro';
+import { content, locales } from '../../../src/data/locales';
+import { site } from '../../../src/data/site';
+import type { Locale } from '../../../src/data/types';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) =>
+    ['image', 'single-image', 'placeholder', 'text', 'active'].map(
+      (scenario) => ({
+        params: { scenario: `${lang}-${scenario}` },
+        props: { lang, scenario },
+      }),
+    ),
+  );
+}
+
+interface Props {
+  lang: Locale;
+  scenario: 'image' | 'single-image' | 'placeholder' | 'text' | 'active';
+}
+
+const { lang, scenario } = Astro.props;
+const page = content[lang];
+const desktopOnlyImage = site.heroImage && {
+  src: site.heroImage.src,
+  desktopPosition: site.heroImage.desktopPosition,
+  mobilePosition: site.heroImage.mobilePosition,
+};
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.description}>
+  <HeroSection
+    content={page.hero}
+    image={
+      scenario === 'single-image'
+        ? desktopOnlyImage
+        : scenario === 'image' || scenario === 'active'
+          ? site.heroImage
+          : null
+    }
+    showPlaceholder={scenario === 'placeholder'}
+    whatsappNumber={scenario === 'active' ? '12345678901' : null}
+  />
+</BaseLayout>

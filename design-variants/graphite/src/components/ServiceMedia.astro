@@ -1,0 +1,155 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { SectionsContent, ServiceId } from '../data/types';
+
+interface Props {
+  id: ServiceId;
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  labels: SectionsContent['services']['media'];
+  installationImage?: ImageMetadata | undefined;
+}
+const { id, image, alt, title, labels, installationImage } = Astro.props;
+const stages =
+  id === 'drainage' && installationImage
+    ? [
+        { id: 'result', image, alt, label: labels.result },
+        {
+          id: 'installation',
+          image: installationImage,
+          alt: labels.drainageInstallationAlt,
+          label: labels.installation,
+        },
+      ]
+    : [{ id: 'result', image, alt, label: '' }];
+const options = {
+  formats: ['avif' as const, 'webp' as const],
+  fallbackFormat: 'jpg' as const,
+  widths: [320, 480, 640, 960, 1280],
+  sizes:
+    'auto, (min-width: 1440px) 628px, (min-width: 1200px) calc((100vw - 152px) / 2), (min-width: 768px) calc((100vw - 84px) / 2), calc(100vw - 40px)',
+  loading: 'lazy' as const,
+  decoding: 'async' as const,
+  width: 960,
+  height: 640,
+};
+---
+
+<div
+  class="service-media"
+  data-service-media
+  data-comparison={String(id === 'clearing')}
+>
+  {stages.map((stage) => (
+    <div class="service-media__stage" data-media-stage={stage.id}>
+      <div class="service-media__frame photo-zoom">
+        <Picture {...options} src={stage.image} alt={stage.alt} />
+        {id === 'clearing' && (
+          <div class="service-media__comparison">
+            <span>{labels.before}</span>
+            <span>{labels.after}</span>
+          </div>
+        )}
+      </div>
+      {stages.length > 1 && (
+        <p class="service-media__stage-label">{stage.label}</p>
+      )}
+    </div>
+  ))}
+  {stages.length > 1 && (
+    <div
+      class="service-media__controls"
+      data-stage-controls
+      role="group"
+      aria-label={title}
+      hidden
+    >
+      <button
+        type="button"
+        class="hover-surface"
+        data-stage="installation"
+        aria-pressed="false"
+      >
+        {labels.installation}
+      </button>
+      <button
+        type="button"
+        class="hover-surface"
+        data-stage="result"
+        aria-pressed="true"
+      >
+        {labels.result}
+      </button>
+    </div>
+  )}
+</div>
+
+<style>
+  .service-media [hidden] {
+    display: none;
+  }
+  .service-media__frame {
+    position: relative;
+    border-radius: var(--radius-photo);
+  }
+  .service-media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .service-media__stage + .service-media__stage {
+    margin-top: var(--space-4);
+  }
+  .service-media[data-enhanced] .service-media__stage {
+    margin-top: 0;
+  }
+  .service-media__stage-label {
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+    color: var(--color-text-secondary);
+  }
+  [data-enhanced] .service-media__stage-label {
+    display: none;
+  }
+  .service-media__comparison {
+    position: absolute;
+    inset: var(--space-3) var(--space-3) auto;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .service-media__comparison span {
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-dark);
+    color: var(--color-text-inverse);
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+    border-radius: var(--radius-input);
+  }
+  .service-media__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+  button {
+    min-height: var(--touch-target);
+    border: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-button);
+    background: none;
+    color: var(--color-action);
+    font-size: var(--font-link-size);
+    line-height: var(--font-link-leading);
+    cursor: pointer;
+  }
+  button[aria-pressed='true'] {
+    font-weight: var(--font-bold);
+    text-decoration: underline;
+    text-underline-offset: var(--space-1);
+  }
+</style>

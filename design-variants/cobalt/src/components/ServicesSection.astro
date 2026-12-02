@@ -1,0 +1,375 @@
+---
+import ServiceMedia from './ServiceMedia.astro';
+import EditorialImage from './EditorialImage.astro';
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import { formatSamplePrice, serviceIds } from '../data/services';
+import type { ImageMetadata } from 'astro';
+import type { Locale, SectionsContent, ServiceId } from '../data/types';
+
+interface Props {
+  content: SectionsContent['services'];
+  images: Record<ServiceId, ImageMetadata>;
+  drainageInstallationImage?: ImageMetadata;
+  lang: Locale;
+  samplePrices: boolean;
+}
+const { content, images, drainageInstallationImage, lang, samplePrices } =
+  Astro.props;
+for (const id of serviceIds) {
+  if (!content.items[id].imageAlt.trim())
+    throw new Error('Missing service image alternative: ' + id);
+}
+---
+
+<section
+  id="servicios"
+  class="page-section services"
+  data-services
+  aria-labelledby="precios"
+>
+  <Container>
+    <div class="services__heading">
+      <div data-enter="left">
+        <SectionHeading
+          id="precios"
+          title={content.title}
+          eyebrow={content.eyebrow}
+        />
+      </div>
+      <p data-enter="right">
+        {samplePrices ? content.intro : content.priceOnRequest}
+      </p>
+    </div>
+    <ul class="services__grid" role="list">
+      {serviceIds.map((id, index) => {
+        const item = content.items[id];
+        const price = samplePrices
+          ? formatSamplePrice(id, lang, content.priceUnits)
+          : content.priceOnRequest;
+        return (
+          <li data-enter={index % 2 === 0 ? 'left' : 'right'}>
+            <details name="services" data-service={id}>
+              <summary class="services__tile hover-surface">
+                <span class="services__thumbnail">
+                  <EditorialImage
+                    as="span"
+                    image={images[id]}
+                    alt=""
+                    sizes="auto, (min-width: 1440px) 288px, (min-width: 768px) 25vw, 50vw"
+                  />
+                </span>
+                <span class="services__tile-copy">
+                  <strong>{item.title}</strong>
+                  <span class="services__tile-price">{price}</span>
+                  <span class="services__arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </span>
+              </summary>
+              <div class="services__details" data-service-details>
+                <div class="services__media">
+                  <ServiceMedia
+                    id={id}
+                    image={images[id]}
+                    alt={item.imageAlt}
+                    title={item.title}
+                    labels={content.media}
+                    installationImage={
+                      id === 'drainage' ? drainageInstallationImage : undefined
+                    }
+                  />
+                </div>
+                <div class="services__copy">
+                  <h3 id={'service-title-' + id}>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <div class="services__estimate">
+                    <strong>{content.estimateLabel}</strong>
+                    <p>{item.estimate}</p>
+                  </div>
+                  <div class="services__price">
+                    {samplePrices && (
+                      <p class="services__price-label">
+                        {content.samplePriceLabel}
+                      </p>
+                    )}
+                    <p class="services__price-value">{price}</p>
+                    {samplePrices && <p>{content.priceNote}</p>}
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="services__quote whatsapp-action" data-enter="right">
+      <a
+        class="text-link text-link--cta hover-surface"
+        href="#contacto"
+        data-whatsapp-trigger
+      >
+        {content.quoteLink}
+      </a>
+    </div>
+  </Container>
+  <dialog
+    id="service-dialog"
+    class="services__dialog"
+    data-service-dialog
+    aria-labelledby="precios"
+    closedby="none"
+  >
+    <div class="services__dialog-shell">
+      <button
+        type="button"
+        class="services__close hover-surface"
+        data-service-close
+        aria-label={content.close}
+        autofocus
+      >
+        ×
+      </button>
+      <div data-service-dialog-body></div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import '../scripts/services';
+</script>
+
+<style>
+  .services__heading {
+    display: grid;
+    gap: var(--space-3);
+    align-items: end;
+    margin-bottom: var(--heading-gap);
+  }
+  .services__heading :global(.section-heading),
+  .services__heading p {
+    margin: 0;
+  }
+  .services__heading p {
+    max-width: 36ch;
+    color: var(--color-text-secondary);
+  }
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  [data-enhanced] .services__grid {
+    align-items: stretch;
+  }
+  .services__grid li {
+    display: flex;
+    min-width: 0;
+  }
+  .services__grid details {
+    width: 100%;
+  }
+  .services__tile {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    color: var(--color-text);
+    text-align: left;
+    cursor: pointer;
+    list-style: none;
+  }
+  .services__tile::-webkit-details-marker {
+    display: none;
+  }
+  .services__thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-photo);
+    background: var(--color-section);
+  }
+  .services__tile-copy {
+    display: grid;
+    flex: 1;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-1) var(--space-2);
+    overflow-wrap: anywhere;
+    font-size: var(--font-link-size);
+    line-height: var(--font-link-leading);
+  }
+  .services__tile-copy strong {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+  .services__tile-price {
+    color: var(--color-language);
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+  }
+  .services__arrow {
+    color: var(--color-action);
+  }
+  .services__quote {
+    margin-top: var(--space-4);
+  }
+  .services__dialog {
+    width: min(792px, calc(100% - var(--space-12)));
+    max-height: calc(100dvh - var(--space-8));
+    max-width: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+  }
+  .services__dialog::backdrop {
+    background: color-mix(in srgb, var(--color-dark) 50%, transparent);
+    animation: services-backdrop-open var(--transition-disclosure) both;
+  }
+  .services__dialog[data-closing]::backdrop {
+    animation: services-backdrop-close var(--transition-disclosure) both;
+  }
+  .services__dialog-shell {
+    display: flow-root;
+    position: relative;
+    padding: var(--space-6);
+  }
+  .services__close {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: 0;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--space-6);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .services__details {
+    display: grid;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+  .services__dialog .services__details {
+    margin: 0;
+    padding: 0;
+  }
+  .services__media,
+  .services__copy {
+    min-width: 0;
+  }
+  .services__copy {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+  .services__copy h3 {
+    font-size: var(--font-card-size);
+    line-height: var(--font-card-leading);
+  }
+  .services__copy p {
+    margin: 0;
+    color: var(--color-text-secondary);
+  }
+  .services__estimate,
+  .services__price {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--font-caption-size);
+    line-height: var(--font-caption-leading);
+  }
+  .services__price {
+    padding: var(--space-4);
+    border-radius: var(--radius-photo);
+    background: var(--color-section);
+  }
+  .services__price .services__price-label {
+    color: var(--color-action);
+    font-size: var(--font-label-size);
+    line-height: var(--font-label-leading);
+    font-weight: var(--font-bold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .services__price .services__price-value {
+    color: var(--color-text);
+    font-size: var(--font-card-size);
+    line-height: var(--font-card-leading);
+    font-weight: var(--font-bold);
+  }
+  @keyframes services-backdrop-open {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes services-backdrop-close {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .services__dialog {
+      width: calc(100% - var(--space-6));
+      max-height: calc(100dvh - var(--space-6));
+    }
+    .services__dialog-shell {
+      padding: var(--space-4);
+    }
+  }
+  @media (min-width: 768px) {
+    .services__heading {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+    .services__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .services__dialog .services__details {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+    .services__dialog .services__copy {
+      padding-top: var(--space-10);
+    }
+    .services__dialog .services__copy h3 {
+      font-size: var(--font-section-size);
+      line-height: var(--font-section-leading);
+    }
+    .services__dialog .services__media :global([data-comparison='false'] img) {
+      aspect-ratio: 1;
+    }
+  }
+</style>

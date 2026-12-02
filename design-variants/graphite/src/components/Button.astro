@@ -1,0 +1,124 @@
+---
+interface Props {
+  type?: 'button' | 'submit';
+  href?: string | null;
+  disabled?: boolean;
+  describedBy?: string;
+  hero?: boolean;
+  variant?: 'primary' | 'secondary';
+  controls?: string;
+  expanded?: boolean;
+  label?: string;
+  hidden?: boolean;
+}
+
+const {
+  type = 'button',
+  href,
+  disabled = false,
+  describedBy,
+  hero = false,
+  variant = 'primary',
+  controls,
+  expanded,
+  label,
+  hidden = false,
+} = Astro.props;
+const classes = [
+  'button',
+  { 'button--hero': hero, 'button--secondary': variant === 'secondary' },
+];
+---
+
+{href && !disabled ? (
+  <a href={href} class:list={classes} aria-describedby={describedBy}>
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    disabled={disabled}
+    class:list={classes}
+    aria-describedby={describedBy}
+    aria-controls={controls}
+    aria-expanded={expanded}
+    aria-label={label}
+    hidden={hidden}
+  >
+    <slot />
+  </button>
+)}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--button-height);
+    max-width: 100%;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-action);
+    border-radius: var(--radius-button);
+    background-color: var(--color-action);
+    background-image: var(--gradient-button);
+    color: var(--color-text-inverse);
+    box-shadow: var(--shadow-button);
+    font-size: var(--font-button-size);
+    font-weight: var(--font-bold);
+    line-height: var(--font-button-leading);
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-control),
+      box-shadow var(--transition-control);
+  }
+
+  .button--hero {
+    min-height: var(--hero-button-height);
+  }
+
+  .button--secondary {
+    min-height: var(--touch-target);
+    padding-block: var(--space-2);
+    background: var(--color-surface);
+    color: var(--color-action);
+    box-shadow: none;
+  }
+
+  .button[hidden] {
+    display: none;
+  }
+
+  .button:disabled {
+    cursor: not-allowed;
+  }
+
+  @media (hover: hover) {
+    .button:where(:not(:disabled)):hover {
+      background-color: var(--color-action-hover);
+      background-image: var(--gradient-button-hover);
+    }
+    .button--secondary:where(:not(:disabled)):hover {
+      background: var(--color-section);
+    }
+  }
+
+  .button:where(:not(:disabled)):active {
+    background-color: var(--color-action-pressed);
+    background-image: var(--gradient-button-pressed);
+    box-shadow: var(--shadow-button-pressed);
+  }
+
+  .button--secondary:where(:not(:disabled)):active {
+    background: var(--color-section);
+    box-shadow: none;
+  }
+
+  @media (max-width: 767px) {
+    .button--hero {
+      width: 100%;
+    }
+  }
+</style>

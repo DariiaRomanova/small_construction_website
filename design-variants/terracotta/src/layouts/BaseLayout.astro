@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import '../styles/variant-fonts.css';
+import '../styles/variant.css';
+import type { Locale } from '../data/types';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { content } from '../data/locales';
+import { site, privacyReady, sitePreview } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  pagePath?: '' | 'privacy/';
+  entrance?: boolean;
+}
+
+const {
+  title,
+  description,
+  lang,
+  pagePath = '',
+  entrance = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <!-- Local review only: remove after the public launch requirements pass. -->
+    {sitePreview && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+  </head>
+  <body data-design="terracotta" data-page-entrance={entrance ? '' : undefined}>
+    <a class="skip-link" href="#main-content">
+      {content[lang].header.skipLink}
+    </a>
+    <SiteHeader
+      lang={lang}
+      content={content[lang].header}
+      companyName={site.companyName}
+      sections={site.publishedNavigationSections}
+      pagePath={pagePath}
+    />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter
+      lang={lang}
+      companyName={site.companyName || content[lang].header.companyPlaceholder}
+      content={content[lang].sections.footer}
+      privacyReady={privacyReady}
+    />
+    <slot name="floating-action" />
+  </body>
+</html>

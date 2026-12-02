@@ -1,0 +1,9 @@
+---
+import Page from '../../../concepts/almanaque/Page.astro';
+import { buildModel, locales } from '../../../shared/model';
+export const getStaticPaths = () =>
+  locales.map((lang) => ({ params: { lang } }));
+const model = buildModel(Astro.params.lang as 'es' | 'ru' | 'en');
+---
+
+<Page model={model} />

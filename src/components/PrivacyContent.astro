@@ -1,0 +1,33 @@
+---
+import Container from './Container.astro';
+import type { Locale, SectionsContent } from '../data/types';
+interface Props {
+  lang: Locale;
+  content: SectionsContent['privacy'];
+}
+const { lang, content } = Astro.props;
+---
+
+<section class="page-section privacy" aria-labelledby="privacy-title">
+  <Container>
+    <h1 id="privacy-title">{content.title}</h1>
+    {content.paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    <a class="text-link" href={`/${lang}/`}>
+      {content.back}
+    </a>
+  </Container>
+</section>
+<style>
+  h1 {
+    margin: 0 0 var(--heading-gap);
+    font-size: var(--font-section-size);
+    line-height: var(--font-section-leading);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+  .text-link {
+    margin-top: var(--space-6);
+  }
+</style>

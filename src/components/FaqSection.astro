@@ -1,0 +1,110 @@
+---
+import Container from './Container.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { SectionsContent } from '../data/types';
+interface Props {
+  content: SectionsContent['faq'];
+}
+const { content } = Astro.props;
+---
+
+{content.items.length > 0 && (
+  <section
+    id="preguntas-frecuentes"
+    class="page-section"
+    aria-labelledby="faq-title"
+  >
+    <Container>
+      <div class="faq__layout">
+        <div data-enter="left">
+          <SectionHeading
+            id="faq-title"
+            title={content.title}
+            eyebrow={content.eyebrow}
+          />
+        </div>
+        <div class="faq__items" data-enter="right">
+          {content.items.map((item) => (
+            <details data-faq>
+              <summary class="hover-surface">
+                {item.question}
+                <span aria-hidden="true" class="faq__indicator"></span>
+              </summary>
+              <div class="faq__answer">
+                <p>{item.answer}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </Container>
+  </section>
+)}
+<script>
+  import '../scripts/faq';
+</script>
+<style>
+  .faq__layout {
+    display: grid;
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .faq__items {
+    min-width: 0;
+  }
+  @media (min-width: 768px) {
+    .faq__layout {
+      grid-template-columns: 0.85fr 1.3fr;
+      gap: var(--space-12);
+    }
+  }
+  details {
+    border-top: 1px solid var(--color-divider);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--color-divider);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: var(--touch-target);
+    padding: var(--space-4) var(--space-3);
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__indicator {
+    flex: 0 0 var(--space-3);
+    width: var(--space-3);
+    height: var(--space-3);
+    position: relative;
+  }
+  .faq__indicator::before,
+  .faq__indicator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--color-action);
+  }
+  .faq__indicator::after {
+    transform: rotate(90deg);
+  }
+  details[open] .faq__indicator::after {
+    transform: rotate(0);
+  }
+  .faq__answer {
+    padding: 0 var(--space-3) var(--space-6);
+    color: var(--color-text-secondary);
+  }
+  .faq__answer p {
+    margin-top: 0;
+  }
+</style>

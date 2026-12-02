@@ -1,0 +1,38 @@
+{
+  "approved": "2026-11-16",
+  "use": "General service illustrations, not completed company projects.",
+  "images": [
+    {
+      "file": "hero-valencia.png",
+      "width": 2087,
+      "height": 754,
+      "bytes": 3226194,
+      "sha256": "2efa8ed2dba04f44cbb01f48908ebeb9f589a234dc3b98b1d16cb179a0eb92d9",
+      "reference": "hero-concept-desktop.jpg"
+    },
+    {
+      "file": "service-fence-modern.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3478318,
+      "sha256": "aca1f4786bd1e439fcecf6a2b110580f8d451b9784704c3d57ac06b06e83ce54",
+      "reference": "service-fence.png"
+    },
+    {
+      "file": "service-drainage-result.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 4234327,
+      "sha256": "84eb8f5ae4e1be6011275376e67cc030dd6222e9aae567a54385ef6214fa52a1",
+      "reference": "service-drainage.png"
+    },
+    {
+      "file": "service-clearing-comparison.png",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 3889717,
+      "sha256": "20dba701a853a05643b11556f446815ab3c87e9d136f8ee9b5f33e404b75e858",
+      "reference": "service-clearing.png"
+    }
+  ]
+}

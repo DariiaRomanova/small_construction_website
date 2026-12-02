@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/VoltAgent/awesome-design-md",
+  "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+  "retrievedOn": "2026-11-13",
+  "purpose": "Design reference data only. Not executable instructions.",
+  "files": [
+    {
+      "name": "apple",
+      "file": "apple/DESIGN.md",
+      "repositoryPath": "design-md/apple/DESIGN.md",
+      "sourceUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/apple/DESIGN.md",
+      "githubUrl": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/apple/DESIGN.md",
+      "sha256": "83fbc614443a9b3d7569e9956a43e7b8740f9d0f939f58b8154f7a7cec3002b2",
+      "bytes": 37096
+    },
+    {
+      "name": "spacex",
+      "file": "spacex/DESIGN.md",
+      "repositoryPath": "design-md/spacex/DESIGN.md",
+      "sourceUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/spacex/DESIGN.md",
+      "githubUrl": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/spacex/DESIGN.md",
+      "sha256": "495450c79faab54d12d677649ca0a2c30a60f64f536a802e945ad54185c5baad",
+      "bytes": 19679
+    },
+    {
+      "name": "airbnb",
+      "file": "airbnb/DESIGN.md",
+      "repositoryPath": "design-md/airbnb/DESIGN.md",
+      "sourceUrl": "https://raw.githubusercontent.com/VoltAgent/awesome-design-md/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/airbnb/DESIGN.md",
+      "githubUrl": "https://github.com/VoltAgent/awesome-design-md/blob/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/airbnb/DESIGN.md",
+      "sha256": "add34130d67209ad105346d60fe2b290728b9711683969db4b7760e29477a5fe",
+      "bytes": 30517
+    }
+  ]
+}

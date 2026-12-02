@@ -1,0 +1,93 @@
+---
+import Button from './Button.astro';
+import { getWhatsAppUrl } from '../data/whatsapp';
+import type { SectionsContent } from '../data/types';
+
+interface Props {
+  number: string | null;
+  content: SectionsContent['whatsappDialog'];
+}
+
+const { number, content } = Astro.props;
+const href = getWhatsAppUrl(number);
+---
+
+<dialog
+  id="whatsapp-dialog"
+  aria-labelledby="whatsapp-dialog-title"
+  aria-describedby="whatsapp-dialog-description"
+  data-whatsapp-dialog
+>
+  <h2 id="whatsapp-dialog-title">{content.title}</h2>
+  <p id="whatsapp-dialog-description">{content.description}</p>
+  <form method="dialog" class="whatsapp-dialog__actions whatsapp-action">
+    <Button type="submit" variant="secondary">
+      {content.cancel}
+    </Button>
+    <Button href={href} disabled={!href}>
+      {content.confirm}
+    </Button>
+  </form>
+  {!href && (
+    <div class="whatsapp-action">
+      <a
+        class="text-link whatsapp-dialog__contact"
+        href="#contacto"
+        data-whatsapp-contact
+      >
+        {content.contact}
+      </a>
+    </div>
+  )}
+</dialog>
+
+<script>
+  import '../scripts/whatsapp-dialog';
+</script>
+
+<style>
+  dialog {
+    position: fixed;
+    inset: var(--whatsapp-top, var(--space-3)) 0 auto;
+    width: min(calc(100% - var(--space-6)), 480px);
+    max-width: none;
+    max-height: calc(100dvh - var(--space-6));
+    margin: 0 auto;
+    padding: var(--space-6);
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-card);
+    overflow-wrap: anywhere;
+  }
+  dialog[data-measuring]:not([open]) {
+    display: block;
+    visibility: hidden;
+  }
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--color-dark) 50%, transparent);
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--font-card-size);
+    line-height: var(--font-card-leading);
+  }
+  p {
+    margin: var(--space-3) 0 0;
+  }
+  .whatsapp-dialog__actions {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .whatsapp-dialog__contact {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    margin-top: var(--space-3);
+  }
+</style>
